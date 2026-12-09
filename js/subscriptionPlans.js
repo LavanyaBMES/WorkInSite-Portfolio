@@ -198,7 +198,7 @@ const renderPlanCard = (plan, index) => {
           ${isFeatured ? '<span class="pricing-badge">⭐ Popular</span>' : ''}
           <div class="plan-card-icon">${plan.icon}</div>
           <h4 class="pricing-plan-name mb-0 fw-semibold">${plan.label}</h4>
-          <p class="plan-description mb-3" style="font-size: 0.85rem;">${plan.tagline}</p>
+          <p class="plan-description mb-3">${plan.tagline}</p>
 
           <div class="pricing-price-row mb-3">
             <span class="pricing-price">${headline.price}</span>
