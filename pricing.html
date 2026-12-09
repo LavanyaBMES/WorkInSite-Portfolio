@@ -57,6 +57,34 @@
         .pricing-container {
             padding: 40px 20px;
             z-index: 2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative background blobs — purely visual, behind all content */
+        .pricing-container::before,
+        .pricing-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .pricing-container::before {
+            width: 420px;
+            height: 420px;
+            background: var(--color-primary-yellow);
+            top: -160px;
+            left: -140px;
+        }
+        .pricing-container::after {
+            width: 380px;
+            height: 380px;
+            background: #ffe680;
+            top: 10%;
+            right: -160px;
         }
 
         /* Header animation retained */
@@ -73,110 +101,181 @@
             }
         }
 
-        /* Pricing Card Overrides for Custom Look and Animation */
+        /* Pricing Card — colorful gradient cards. Each plan gets its own
+           pastel color identity via --accent and a theme-<planKey> class,
+           instead of every card being plain white with a yellow accent.
+           Cards pop in with a slight elastic overshoot/rotation rather than
+           a flat fade. "See full details" still expands the card downward
+           in place (no flip, no modal) — same grid-rows technique as
+           before, just restyled to each card's own accent color. */
         .pricing-card {
-            background: var(--color-text-white);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px var(--color-shadow-base);
-            transition: all 0.3s ease;
-            opacity: 0;
-            transform: translateY(50px);
+            --accent: #8a6d00;
             position: relative;
-            overflow: hidden;
-            border: none; /* Remove default Bootstrap border */
-        }
-        
-        .pricing-card-body {
-            padding: 40px 30px;
-        }
-
-        .pricing-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            z-index: 1;
-        }
-
-        .pricing-card.featured {
-            transform: scale(1.05) translateY(50px);
-            border: 3px solid var(--color-primary-yellow) !important;
-            box-shadow: 0 10px 40px rgba(250, 212, 39, 0.5) !important;
-        }
-
-        .pricing-card.featured::before {
-            height: 8px;
-            background: var(--color-primary-yellow);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px var(--color-shadow-base);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(40px) scale(0.85) rotate(-4deg);
+            transition: box-shadow 0.3s ease;
         }
 
         .pricing-card.visible {
-            opacity: 1;
-            transform: translateY(0);
+            animation: pricing-pop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        .pricing-card.featured.visible {
-            transform: scale(1.05) translateY(0);
+        @keyframes pricing-pop-in {
+            0% { opacity: 0; transform: translateY(40px) scale(0.85) rotate(-4deg); }
+            60% { opacity: 1; transform: translateY(-6px) scale(1.03) rotate(1deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
         }
 
         .pricing-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 50px var(--color-shadow-base);
+            box-shadow: 0 20px 48px var(--color-shadow-base);
         }
 
-        .pricing-card.featured:hover {
-            transform: scale(1.08) translateY(-10px);
+        .pricing-card:hover .pricing-card-summary {
+            transform: translateY(-6px);
         }
 
-        /* Badge Styling */
+        .pricing-card-summary {
+            padding: 30px 26px;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card.theme-freeTrial { background: linear-gradient(145deg, #e0f7fa, #b2ebf2); --accent: #00838f; }
+        .pricing-card.theme-fullAccess { background: linear-gradient(145deg, #fff3bf, #ffe066); --accent: #8a6d00; }
+        .pricing-card.theme-readOnly { background: linear-gradient(145deg, #ede7f6, #d1c4e9); --accent: #5e35b1; }
+        .pricing-card.theme-noAccess { background: linear-gradient(145deg, #eceff1, #cfd8dc); --accent: #455a64; }
+
+        .pricing-card.featured {
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 16px 40px rgba(250, 212, 39, 0.4);
+        }
+
+        /* Floating icon */
+        .plan-card-icon {
+            width: 64px;
+            height: 64px;
+            font-size: 1.9rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+            animation: pricing-float-icon 4s ease-in-out infinite;
+        }
+
+        @keyframes pricing-float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* "Popular" ribbon on the featured card */
         .pricing-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--color-primary-yellow));
-            color: var(--color-text-dark);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem; /* Adjusted from description-font-size for badge look */
-            font-weight: 600;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--accent);
+            font-size: 0.68rem;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: 20px;
         }
 
-        /* Price styling */
+        .pricing-plan-name {
+            color: var(--color-text-dark) !important;
+        }
+
+        .plan-description {
+            color: rgba(38, 37, 31, 0.68) !important;
+        }
+
+        /* Price pill */
+        .pricing-price-row {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+
         .pricing-price {
-            font-size: var(--hero-font-size);
-            color: #667eea;
+            font-size: 1.5rem;
             font-weight: var(--bold-font-weight);
+            color: var(--accent);
         }
 
-        .pricing-price span {
-            font-size: var(--arrow-font-size);
-            color: var(--color-text-dark);
-            font-weight: normal !important;
+        .pricing-price-suffix {
+            font-size: 0.72rem;
+            color: rgba(38, 37, 31, 0.6);
         }
 
-        /* Feature list styling with custom checkmark */
+        /* Feature list — ALWAYS shows every highlight a plan has (never
+           truncated), with a custom checkmark chip tinted to the card's
+           own accent color. */
         .pricing-features {
             list-style: none;
             padding: 0;
         }
 
         .pricing-features li {
-            padding: 12px 0;
-            color: var(--color-text-light);
-            border-bottom: 1px solid var(--color-shadow-base);
-            position: relative;
-            padding-left: 30px;
-            font-size: var(--description-font-size);
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 7px 0;
+            color: rgba(38, 37, 31, 0.8);
+            font-size: 0.88rem;
         }
 
-        .pricing-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--color-text-dark);
-            font-weight: var(--bold-font-weight);
-            font-size: var(--description-font-size);
+        .pricing-features .feature-check {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        /* "See full details" toggle */
+        .pricing-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            color: var(--accent);
+            border-radius: 50px;
+            padding: 11px 0;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: auto;
+            transition: all 0.2s ease;
+        }
+
+        .pricing-toggle-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
         }
 
         /* CTA Button Styling */
@@ -193,6 +292,137 @@
             transform: translateY(-2px);
             box-shadow: 0 5px 20px var(--color-shadow-base);
             filter: brightness(0.9); /* Slight hover effect */
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pricing-card.visible {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+            .plan-card-icon {
+                animation: none;
+            }
+        }
+
+        /* Plan details modal — each section is its own accent card with an
+           icon next to the heading, generated dynamically per plan. */
+        .plan-detail-tagline {
+            color: var(--color-text-light);
+            font-size: var(--description-font-size);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-detail-section {
+            background: #faf9f6;
+            border-left: 4px solid var(--color-primary-yellow);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+
+        .plan-detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .plan-detail-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-detail-list {
+            margin-bottom: 0;
+            padding-left: 1.2rem;
+        }
+
+        .plan-detail-list li {
+            margin-bottom: 0.4rem;
+            color: var(--color-text-light);
+        }
+
+        /* Price & add-ons chips — replaces a plain comma list with scannable
+           pills, grouped by add-on type, best-value tier called out. */
+        .price-addon-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-addon-group-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-text-light);
+            margin-bottom: 6px;
+        }
+
+        .price-addon-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .price-chip {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #e8e2d4;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .price-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .price-chip-qty {
+            font-size: 0.72rem;
+            color: var(--color-text-light);
+            white-space: nowrap;
+        }
+
+        .price-chip-price {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            white-space: nowrap;
+        }
+
+        .price-chip.best {
+            border-color: var(--color-primary-yellow);
+            background: linear-gradient(145deg, #fff9e6, #fff3bf);
+            padding-top: 16px;
+        }
+
+        .price-chip.best .price-chip-price {
+            color: #8a6d00;
+        }
+
+        .price-chip-best-tag {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary-yellow);
+            color: #4a3b00;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 2px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
         }
 
         /* Comparison Section Styling */
@@ -291,13 +521,8 @@
             .pricing-subtitle {
                 font-size: 1.1rem !important;
             }
-            .pricing-card.featured, .pricing-card.featured.visible {
-                transform: scale(1) translateY(0); /* Remove scale on mobile */
-            }
-            .pricing-card:hover, .pricing-card.featured:hover {
-                transform: translateY(-5px) scale(1.01);
-            }
         }
+
     </style>
 </head>
 <body>
@@ -310,82 +535,8 @@
             <p class="pricing-subtitle lead fs-5 fw-normal mt-3" style="color: var(--color-text-dark);">Choose the perfect plan for your construction management needs</p>
         </header>
 
-        <div class="row pricing-grid justify-content-center mb-5 gx-4 gy-5">
-            
-            <div class="col-12 col-md-6 col-lg-4 d-flex" data-delay="0">
-                <div class="card pricing-card flex-fill">
-                    <div class="pricing-card-body d-flex flex-column">
-                        <h4 class="pricing-plan-name mb-2 fw-semibold" style="color: var(--color-text-dark);">Starter</h4>
-                        <p class="plan-description text-muted mb-4" style="font-size: var(--description-font-size);">Perfect for small teams and individual contractors</p>
-                        
-                        <div class="pricing-price mb-1">₹29<span class="ms-1">/mo</span></div>
-                        <p class="pricing-billing-period text-muted mb-4">Billed monthly</p>
-                        
-                        <ul class="pricing-features mb-4 flex-grow-1">
-                            <li>Up to 5 projects</li>
-                            <li>10 team members</li>
-                            <li>Basic reporting</li>
-                            <li>Mobile app access</li>
-                            <li>Email support</li>
-                            <li>5GB storage</li>
-                        </ul>
-                        
-                        <button class="pricing-cta-button btn btn-warning btn-lg rounded-pill mt-auto">Get Started</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4 d-flex" data-delay="200">
-                <div class="card pricing-card featured flex-fill">
-                    <div class="pricing-card-body d-flex flex-column">
-                        <span class="pricing-badge mb-2">Most Popular</span>
-                        <h4 class="pricing-plan-name mb-2 fw-semibold" style="color: var(--color-text-dark);">Professional</h4>
-                        <p class="pricing-plan-description text-muted mb-4" style="font-size: var(--description-font-size);">Ideal for growing construction businesses</p>
-                        
-                        <div class="pricing-price mb-1">₹79<span class="ms-1">/mo</span></div>
-                        <p class="pricing-billing-period text-muted mb-4">Billed monthly</p>
-                        
-                        <ul class="pricing-features mb-4 flex-grow-1">
-                            <li>Unlimited projects</li>
-                            <li>50 team members</li>
-                            <li>Advanced analytics</li>
-                            <li>Mobile app access</li>
-                            <li>Priority support</li>
-                            <li>100GB storage</li>
-                            <li>Custom integrations</li>
-                            <li>Time tracking</li>
-                        </ul>
-                        
-                        <button class="pricing-cta-button btn btn-warning btn-lg rounded-pill mt-auto">Get Started</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4 d-flex" data-delay="400">
-                <div class="card pricing-card flex-fill">
-                    <div class="pricing-card-body d-flex flex-column">
-                        <h4 class="pricing-plan-name mb-2 fw-semibold" style="color: var(--color-text-dark);">Enterprise</h4>
-                        <p class="pricing-plan-description text-muted mb-4" style="font-size: var(--description-font-size);">For large organizations with complex needs</p>
-                        
-                        <div class="pricing-price mb-1">₹199<span class="ms-1">/mo</span></div>
-                        <p class="pricing-billing-period text-muted mb-4">Billed monthly</p>
-                        
-                        <ul class="pricing-features mb-4 flex-grow-1">
-                            <li>Unlimited everything</li>
-                            <li>Unlimited team members</li>
-                            <li>AI-powered insights</li>
-                            <li>White-label options</li>
-                            <li>24/7 dedicated support</li>
-                            <li>Unlimited storage</li>
-                            <li>API access</li>
-                            <li>Custom training</li>
-                            <li>SLA guarantee</li>
-                        </ul>
-                        
-                        <button class="pricing-cta-button btn btn-warning btn-lg rounded-pill mt-auto">Contact Sales</button>
-                    </div>
-                </div>
-            </div>
+        <div class="row pricing-grid justify-content-center mb-5 gx-4 gy-5" id="subscriptionPlansGrid">
+            <!-- Rendered dynamically from js/subscriptionPlans.js (SUBSCRIPTION_CONFIG) -->
         </div>
 
         <div class="pricing-comparison-section p-5 mt-5">
@@ -427,24 +578,44 @@
             <div>
                 <div class="pricing-faq-item">
                     <div class="pricing-faq-question">Can I change plans later?</div>
-                    <div class="pricing-faq-answer">Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any charges.</div>
+                    <div class="pricing-faq-answer">Upgrades (No Access → Read-Only, No Access → Full Access, Read-Only → Full Access) take effect immediately and are pro-rated for the rest of the current billing cycle. Downgrades (Full Access → Read-Only) can be scheduled any time but only take effect at the start of your next billing cycle, with no mid-cycle refund.</div>
                 </div>
                 <div class="pricing-faq-item">
                     <div class="pricing-faq-question">Is there a free trial?</div>
-                    <div class="pricing-faq-answer">Absolutely! All plans come with a 14-day free trial. No credit card required to start.</div>
+                    <div class="pricing-faq-answer" id="faqTrialAnswer"></div>
                 </div>
                 <div class="pricing-faq-item">
                     <div class="pricing-faq-question">What payment methods do you accept?</div>
-                    <div class="pricing-faq-answer">We accept all major credit cards, PayPal, and wire transfers for Enterprise plans.</div>
+                    <div class="pricing-faq-answer">UPI, credit card, debit card, net banking, and bank transfer (where enabled). Every payment is processed securely through Razorpay.</div>
                 </div>
                 <div class="pricing-faq-item">
-                    <div class="pricing-faq-question">Do you offer discounts for annual billing?</div>
-                    <div class="pricing-faq-answer">Yes! Save 20% when you pay annually. Contact our sales team for more details.</div>
+                    <div class="pricing-faq-question">Do you offer a discount for more sites?</div>
+                    <div class="pricing-faq-answer" id="faqTierDiscountAnswer"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Plan Details Modal: body is populated dynamically per plan by js/subscriptionPlans.js -->
+    <div class="modal fade" id="planDetailsModal" tabindex="-1" aria-labelledby="planDetailsModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <span id="planDetailsModalIcon"></span>
+                        <span id="planDetailsModalTitle">Plan Details</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="planDetailsModalBody">
+                    <!-- Populated by openPlanDetailsModal() -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <section class="cta-section py-5">
         <div class="cta-overlay"></div>
@@ -476,29 +647,15 @@
             });
         }, observerOptions);
 
-        // Observe pricing cards
-        document.querySelectorAll('.pricing-card').forEach(card => {
-            observer.observe(card);
-        });
-
-        // Observe sections
+        // Observe sections (plan cards are observed by js/subscriptionPlans.js once rendered)
         document.querySelectorAll('.pricing-comparison-section, .pricing-faq').forEach(section => {
             observer.observe(section);
-        });
-
-        // Button click handlers - Retained from original
-        document.querySelectorAll('.pricing-cta-button').forEach(button => {
-            button.addEventListener('click', function() {
-                // Find the nearest card and then the plan name
-                const card = this.closest('.card');
-                const planName = card ? card.querySelector('.pricing-plan-name').textContent : 'a selected';
-                alert(`Thank you for choosing the ${planName} plan! Redirecting to checkout...`);
-            });
         });
 
         // Add smooth scroll behavior
         document.documentElement.style.scrollBehavior = 'smooth';
     </script>
+    <script src="js/subscriptionPlans.js"></script>
     <script type="text/javascript">
         $('#head_content').load('header.html');
         $('#foot_content').load('footer.html');
