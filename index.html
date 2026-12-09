@@ -9,6 +9,7 @@
     <!-- ONLY CDN VERSIONS - NO LOCAL BOOTSTRAP FILES -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="stylesheet.css">
     <link rel="stylesheet" href="converted-styles.css">
 
     <!-- Pricing section styles (cards, plan-detail modal, price chips) —
@@ -134,7 +135,7 @@
             background: rgba(255, 255, 255, 0.85);
             color: var(--accent);
             font-size: 0.68rem;
-            font-weight: 800;
+            font-weight: var(--font-weight-extrabold);
             text-transform: uppercase;
             letter-spacing: 0.4px;
             padding: 4px 10px;
@@ -142,10 +143,12 @@
         }
 
         .pricing-plan-name {
+            font-size: var(--font-size-h4);
             color: var(--color-text-dark) !important;
         }
 
         .plan-description {
+            font-size: var(--font-size-caption);
             color: rgba(38, 37, 31, 0.68) !important;
         }
 
@@ -160,7 +163,7 @@
         }
 
         .pricing-price {
-            font-size: 1.5rem;
+            font-size: var(--font-size-h3);
             font-weight: var(--bold-font-weight);
             color: var(--accent);
         }
@@ -181,7 +184,7 @@
             gap: 9px;
             padding: 7px 0;
             color: rgba(38, 37, 31, 0.8);
-            font-size: 0.88rem;
+            font-size: var(--font-size-caption);
         }
 
         .pricing-features .feature-check {
@@ -192,7 +195,7 @@
             background: var(--accent);
             color: #fff;
             font-size: 0.6rem;
-            font-weight: 800;
+            font-weight: var(--font-weight-extrabold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -210,7 +213,7 @@
             color: var(--accent);
             border-radius: 50px;
             padding: 11px 0;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
             font-size: 0.85rem;
             cursor: pointer;
             margin-top: auto;
@@ -236,8 +239,16 @@
 
         .plan-detail-tagline {
             color: var(--color-text-light);
-            font-size: var(--description-font-size);
+            font-size: var(--font-size-caption);
             margin-bottom: 1.5rem;
+        }
+
+        #planDetailsModal .modal-title {
+            font-size: 1.125rem;
+        }
+
+        .plan-detail-section p {
+            font-size: var(--font-size-caption);
         }
 
         .plan-detail-section {
@@ -257,7 +268,8 @@
             align-items: center;
             gap: 8px;
             color: var(--color-text-dark);
-            font-weight: 700;
+            font-size: var(--font-size-caption);
+            font-weight: var(--font-weight-bold);
             margin-bottom: 0.5rem;
         }
 
@@ -267,6 +279,7 @@
         }
 
         .plan-detail-list li {
+            font-size: var(--font-size-caption);
             margin-bottom: 0.4rem;
             color: var(--color-text-light);
         }
@@ -278,8 +291,8 @@
         }
 
         .price-addon-group-label {
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.7rem;
+            font-weight: var(--font-weight-bold);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--color-text-light);
@@ -312,14 +325,14 @@
         }
 
         .price-chip-qty {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--color-text-light);
             white-space: nowrap;
         }
 
         .price-chip-price {
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-size: 0.85rem;
+            font-weight: var(--font-weight-bold);
             color: var(--color-text-dark);
             white-space: nowrap;
         }
@@ -342,7 +355,7 @@
             background: var(--color-primary-yellow);
             color: #4a3b00;
             font-size: 0.6rem;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
             text-transform: uppercase;
             letter-spacing: 0.03em;
             padding: 2px 8px;
@@ -432,7 +445,7 @@
 <!-- Pricing Section -->
 <section id="pricing" class="pricing-container">
     <header class="pricing-header text-center mb-5">
-        <h1 class="display-5 fw-bold" style="color: var(--color-text-dark);">WorkInSite Pricing Plans</h1>
+        <h1 class="section-heading fw-bold" style="color: var(--color-text-dark);">WorkInSite Pricing Plans</h1>
         <p class="pricing-subtitle lead fs-5 fw-normal mt-3" style="color: var(--color-text-dark);">Choose the perfect plan for your construction management needs</p>
     </header>
 
@@ -477,7 +490,7 @@
                     
                     <div class="download-content-wrapper p-4 p-md-5 rounded text-center">
                         
-                        <h1 class="display-4 fw-bold mb-3 text-dark">
+                        <h1 class="section-heading fw-bold mb-3 text-dark">
                             Download <span class="text-warning">WorkInSite</span>
                         </h1>
 
@@ -521,7 +534,7 @@
         <div class="container" style="max-width: 800px;">
             
             <div class="header text-center">
-                <h1 class="display-4">Frequently Asked Questions</h1>
+                <h1 class="section-heading">Frequently Asked Questions</h1>
                 <p class="subtitle">Quick answers to common questions about WorkInSite</p>
             </div>
 
@@ -600,7 +613,7 @@
 
 <section class="contact-hero text-center" id="contact">
         <div class="container">
-            <h2 class="display-4 hero-title">Get In Touch</h2>
+            <h2 class="section-heading hero-title">Get In Touch</h2>
             <p class="lead text-muted mx-auto" style="max-width: 600px;">
                 Have questions about WorkInSite? We're here to help you streamline your construction management.
             </p>
@@ -666,7 +679,7 @@
                     <div class="custom-card info-card-hover p-4">
                         <div class="d-flex align-items-center mb-3">
                             <div class="contact-icon-wrapper">📍</div>
-                            <h4 class="m-0 text-success h5">Location</h4>
+                            <h4 class="m-0 text-success card-heading">Location</h4>
                         </div>
                         <p class="text-muted mb-0 ps-5">
                             123 Construction Avenue<br>
@@ -678,7 +691,7 @@
                     <div class="custom-card info-card-hover p-4">
                         <div class="d-flex align-items-center mb-3">
                             <div class="contact-icon-wrapper">📞</div>
-                            <h4 class="m-0 text-success h5">Phone</h4>
+                            <h4 class="m-0 text-success card-heading">Phone</h4>
                         </div>
                         <div class="text-muted mb-0 ps-5">
                             <p class="mb-1">Main: <a href="tel:+1234567890" class="contact-link">+1 (234) 567-890</a></p>
@@ -689,7 +702,7 @@
                     <div class="custom-card info-card-hover p-4">
                         <div class="d-flex align-items-center mb-3">
                             <div class="contact-icon-wrapper">✉️</div>
-                            <h4 class="m-0 text-success h5">Email</h4>
+                            <h4 class="m-0 text-success card-heading">Email</h4>
                         </div>
                         <div class="text-muted mb-0 ps-5">
                             <p class="mb-1">General: <a href="mailto:info@workinsite.com" class="contact-link">info@workinsite.com</a></p>
@@ -700,7 +713,7 @@
                     <div class="custom-card info-card-hover p-4">
                         <div class="d-flex align-items-center mb-3">
                             <div class="contact-icon-wrapper">🕐</div>
-                            <h4 class="m-0 text-success h5">Business Hours</h4>
+                            <h4 class="m-0 text-success card-heading">Business Hours</h4>
                         </div>
                         <p class="text-muted mb-0 ps-5">
                             Monday - Friday: 9:00 AM - 6:00 PM<br>

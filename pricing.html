@@ -6,6 +6,7 @@
     <title>WorkInSite</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="stylesheet.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <style>
@@ -34,21 +35,21 @@
             --color-hero-start: rgba(245, 245, 245); 
 
             /* Font Styles (Adapted to Bootstrap scale) */
-            --hero-font-size: 3rem;
-            --sub-head-font-size: 2rem;
-            --description-font-size: 1.1rem;
+            --hero-font-size: var(--font-size-h1);
+            --sub-head-font-size: var(--font-size-h2);
+            --description-font-size: var(--font-size-paragraph);
             --description-line-height: 1.6;
-            --bold-font-weight: 700;
+            --bold-font-weight: var(--font-weight-bold);
 
             /* Button's */
-            --button-font-size: 1.1rem;
+            --button-font-size: var(--font-size-button);
             
             /* icon's */
             --arrow-font-size: 1.5rem;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: var(--font-family-base);
             background: var(--color-background-light);
             overflow-x: hidden;
         }
@@ -184,7 +185,7 @@
             background: rgba(255, 255, 255, 0.85);
             color: var(--accent);
             font-size: 0.68rem;
-            font-weight: 800;
+            font-weight: var(--font-weight-extrabold);
             text-transform: uppercase;
             letter-spacing: 0.4px;
             padding: 4px 10px;
@@ -192,10 +193,12 @@
         }
 
         .pricing-plan-name {
+            font-size: var(--font-size-h4);
             color: var(--color-text-dark) !important;
         }
 
         .plan-description {
+            font-size: var(--font-size-caption);
             color: rgba(38, 37, 31, 0.68) !important;
         }
 
@@ -211,7 +214,7 @@
         }
 
         .pricing-price {
-            font-size: 1.5rem;
+            font-size: var(--font-size-h3);
             font-weight: var(--bold-font-weight);
             color: var(--accent);
         }
@@ -235,7 +238,7 @@
             gap: 9px;
             padding: 7px 0;
             color: rgba(38, 37, 31, 0.8);
-            font-size: 0.88rem;
+            font-size: var(--font-size-caption);
         }
 
         .pricing-features .feature-check {
@@ -246,7 +249,7 @@
             background: var(--accent);
             color: #fff;
             font-size: 0.6rem;
-            font-weight: 800;
+            font-weight: var(--font-weight-extrabold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -265,7 +268,7 @@
             color: var(--accent);
             border-radius: 50px;
             padding: 11px 0;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
             font-size: 0.85rem;
             cursor: pointer;
             margin-top: auto;
@@ -309,8 +312,16 @@
            icon next to the heading, generated dynamically per plan. */
         .plan-detail-tagline {
             color: var(--color-text-light);
-            font-size: var(--description-font-size);
+            font-size: var(--font-size-caption);
             margin-bottom: 1.5rem;
+        }
+
+        #planDetailsModal .modal-title {
+            font-size: 1.125rem;
+        }
+
+        .plan-detail-section p {
+            font-size: var(--font-size-caption);
         }
 
         .plan-detail-section {
@@ -330,7 +341,8 @@
             align-items: center;
             gap: 8px;
             color: var(--color-text-dark);
-            font-weight: 700;
+            font-size: var(--font-size-caption);
+            font-weight: var(--font-weight-bold);
             margin-bottom: 0.5rem;
         }
 
@@ -340,6 +352,7 @@
         }
 
         .plan-detail-list li {
+            font-size: var(--font-size-caption);
             margin-bottom: 0.4rem;
             color: var(--color-text-light);
         }
@@ -353,8 +366,8 @@
         }
 
         .price-addon-group-label {
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.7rem;
+            font-weight: var(--font-weight-bold);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--color-text-light);
@@ -387,14 +400,14 @@
         }
 
         .price-chip-qty {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--color-text-light);
             white-space: nowrap;
         }
 
         .price-chip-price {
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-size: 0.85rem;
+            font-weight: var(--font-weight-bold);
             color: var(--color-text-dark);
             white-space: nowrap;
         }
@@ -417,7 +430,7 @@
             background: var(--color-primary-yellow);
             color: #4a3b00;
             font-size: 0.6rem;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
             text-transform: uppercase;
             letter-spacing: 0.03em;
             padding: 2px 8px;
@@ -470,7 +483,7 @@
         .pricing-faq-question {
             font-size: var(--description-font-size);
             color: var(--color-text-dark);
-            font-weight: 600;
+            font-weight: var(--font-weight-semibold);
         }
 
         .pricing-faq-answer {
@@ -499,7 +512,7 @@
             background-color: var(--brand-yellow);
             color: var(--brand-green);
             text-decoration: none;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
             padding: 15px 40px;
             border-radius: 50px;
             border: none;
@@ -512,12 +525,10 @@
             box-shadow: 0 10px 20px rgba(250, 212, 39, 0.4);
         }
 
-        /* Media queries are now largely handled by Bootstrap's grid, but the original font size changes are maintained */
+        /* Media queries are now largely handled by Bootstrap's grid. --hero-font-size and
+           --sub-head-font-size already scale fluidly via clamp() in stylesheet.css, so no
+           breakpoint override is needed for them here anymore. */
         @media (max-width: 768px) {
-            :root {
-                --hero-font-size: 2.5rem;
-                --sub-head-font-size: 1.5rem;
-            }
             .pricing-subtitle {
                 font-size: 1.1rem !important;
             }
@@ -531,7 +542,7 @@
 
     <div class="container pricing-container">
         <header class="pricing-header text-center mb-5">
-            <h1 class="display-4 fw-bold" style="color: var(--color-text-dark);">WorkInSite Pricing plan</h1>
+            <h1 class="fw-bold" style="color: var(--color-text-dark);">WorkInSite Pricing plan</h1>
             <p class="pricing-subtitle lead fs-5 fw-normal mt-3" style="color: var(--color-text-dark);">Choose the perfect plan for your construction management needs</p>
         </header>
 
@@ -540,7 +551,7 @@
         </div>
 
         <div class="pricing-faq p-5 mt-5 mb-5">
-            <h2 class="text-center mb-5" style="font-size: var(--sub-head-font-size); color: var(--color-text-dark);">Frequently Asked Questions</h2>
+            <h2 class="section-heading text-center mb-5" style="color: var(--color-text-dark);">Frequently Asked Questions</h2>
             <div>
                 <div class="pricing-faq-item">
                     <div class="pricing-faq-question">Can I change plans later?</div>

@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WorkInSite Header</title>
-    
+    <link rel="stylesheet" href="stylesheet.css">
+
     <style>
     :root {
         /* Primary Branding Colors */
@@ -22,12 +23,12 @@
         --color-shadow-base: rgba(0, 0, 0, 0.05);
 
         /* Font Styles */
-        --nav-font-size: 1rem;
-        --nav-font-weight: 600;
-        --button-font-weight: 700;
-        --button-font-size: 1rem;
+        --nav-font-size: var(--font-size-nav);
+        --nav-font-weight: var(--font-weight-semibold);
+        --button-font-weight: var(--font-weight-bold);
+        --button-font-size: var(--font-size-button);
         --header-font-size: 2rem;
-        --header-font-weight: 700;
+        --header-font-weight: var(--font-weight-bold);
     }
     
     * {
@@ -37,13 +38,13 @@
     }
 
     body {
-        font-family: 'Roboto', Arial, sans-serif;
+        font-family: var(--font-family-base);
         padding-top: 76px; /* Compensate for fixed navbar */
     }
 
     /* Custom Navbar Styles */
     .navbar {
-        font-family: 'Roboto', Arial, sans-serif;
+        font-family: var(--font-family-base);
         background-color: var(--color-text-white);
         box-shadow: 0 2px 8px var(--color-shadow-base);
         padding: 15px 0;
