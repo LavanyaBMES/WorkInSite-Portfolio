@@ -1,0 +1,569 @@
+================================================================================
+  WORKINSITE PORTFOLIO — UI/UX IMPROVEMENT RECOMMENDATIONS
+  Analysed: December 2026
+  Scope: All files — index.html, features.html, header.html, footer.html,
+         pricing.html, wwa.html, converted-styles.css, converted-script.js
+================================================================================
+
+PRIORITY LEGEND
+  P1 — Critical  : Broken functionality or placeholder content visible to users
+  P2 — High      : Design inconsistency or poor user experience
+  P3 — Medium    : Improvement to existing, working UI
+  P4 — Low       : Polish / nice-to-have
+
+--------------------------------------------------------------------------------
+SECTION 1 — BROKEN LINKS AND PLACEHOLDER CONTENT
+Priority: P1 — Fix before the portfolio is shared publicly
+--------------------------------------------------------------------------------
+
+1.1  Wrong Play Store link on Download button
+     File   : index.html, line 42
+     Issue  : The Android "Download Now" hero button links to
+              https://play.google.com/store/apps/details?id=com.ilovepdf.www
+              This is the ilovepdf app — a completely different product.
+     Fix    : Replace with the correct WorkInSite Play Store URL.
+
+1.2  iOS download button is a dead link
+     File   : index.html, line 215
+     Issue  : href="#" — clicking the button does nothing.
+     Fix    : Add the correct App Store URL, or hide the button until the
+              iOS app is published.
+
+1.3  "System Detection Placeholder" text visible to users
+     File   : index.html, line 211
+     Issue  : The detection box literally reads "System Detection Placeholder"
+              in production. Users see this raw text.
+     Fix    : Either implement real OS detection (auto-select Android/iOS button)
+              or remove the detection box entirely and show both buttons plainly.
+
+1.4  WhatsApp button uses a template literal
+     File   : index.html, line 439
+     Issue  : href="https://wa.me/YOUR_WHATSAPP_NUMBER" — the template
+              placeholder is live. Clicking this opens WhatsApp with no number.
+     Fix    : Replace YOUR_WHATSAPP_NUMBER with the real number, or remove
+              the WhatsApp button until the number is ready.
+
+1.5  "Explore All Features" button links to the wrong file
+     File   : index.html, line 182
+     Issue  : Links to feature.html (an old file left over from an earlier
+              build). The actual features page is features.html.
+     Fix    : Update href to features.html, or remove this button since the
+              Explore Features section already loads inline below.
+
+1.6  Footer social links are non-functional
+     File   : footer.html, lines 108–111
+     Issue  : Facebook, Twitter, and LinkedIn all point to href="#".
+     Fix    : Add real social media profile URLs or remove the icons until
+              the accounts exist.
+
+1.7  Footer "Privacy Policy" and "Terms of Service" dead links
+     File   : footer.html, lines 130–131
+     Issue  : Both point to href="#". Clicking them does nothing.
+     Fix    : Create the pages and link them, or remove the links for now.
+
+1.8  Contact section uses fake placeholder information
+     File   : index.html, lines 393–432
+     Issue  : Address ("123 Construction Avenue"), phone ("+1 (234) 567-890"),
+              and email ("info@workinsite.com") are all fictitious. The phone
+              numbers use US format (+1) which is inconsistent with an
+              India-based product.
+     Fix    : Replace with real business contact details, or replace the
+              info cards with a "Contact us via the form" message until
+              real details are confirmed.
+
+--------------------------------------------------------------------------------
+SECTION 2 — DESIGN AND BRAND INCONSISTENCIES
+Priority: P2
+--------------------------------------------------------------------------------
+
+2.1  Pricing page uses off-brand purple colour
+     File   : pricing.html, lines 100–102, 148
+     Issue  : The top accent bar on each pricing card uses a purple-to-blue
+              gradient (#667eea → #764ba2). The price text is also #667eea
+              (purple). The rest of the portfolio uses Yellow (#FAD427) and
+              Dark Brown (#4F430F) exclusively. Purple appears nowhere else.
+     Fix    : Replace the purple gradient with the brand Yellow, and change
+              the price text colour to Dark Brown or Yellow.
+
+2.2  Font inconsistency across pages
+     File   : All pages
+     Issue  : Each page uses a different primary font:
+              - index.html / header / footer : Roboto
+              - features.html               : Inter
+              - pricing.html                : Segoe UI
+              - wwa.html                    : Roboto
+              There is no single consistent font across the site.
+     Fix    : Pick one font for the entire portfolio (Inter or Roboto are both
+              good choices) and apply it globally in converted-styles.css.
+
+2.3  CSS custom properties redefined in every file
+     File   : header.html, footer.html, pricing.html, wwa.html,
+              converted-styles.css
+     Issue  : The :root block defining --color-primary-yellow,
+              --color-secondary-green etc. is copy-pasted into five separate
+              files. The values are consistent now, but any future brand colour
+              change requires editing five files.
+              Also: wwa.html uses different variable names (--brand-yellow,
+              --brand-green) instead of the standard names.
+     Fix    : Move the :root variables to converted-styles.css only. Remove the
+              duplicate :root blocks from all other files. Rename wwa.html
+              variables to match the standard names.
+
+2.4  Button styles are fragmented across four different classes
+     File   : converted-styles.css, pricing.html, features.html, index.html
+     Issue  : .btn-download, .btn-features, .btn-custom .btn-workinsite,
+              .pricing-cta-button, .wf-primary-btn — five button styles with
+              similar intent but different appearance (rounded-pill vs
+              rounded-corner, yellow vs dark, different padding). No single
+              system.
+     Fix    : Define 2–3 canonical button variants in converted-styles.css
+              (primary yellow, secondary dark, outline) and reuse them sitewide.
+
+2.5  Contact info cards use emoji icons, rest of site uses Font Awesome
+     File   : index.html, lines 390–428
+     Issue  : Location, Phone, Email, and Hours cards use emoji (📍, 📞, ✉️, 🕐)
+              as icons. Every other icon in the portfolio uses Font Awesome.
+              Emoji render differently per OS and don't respect colour theming.
+     Fix    : Replace emoji with Font Awesome equivalents:
+              📍 → fa-map-marker-alt
+              📞 → fa-phone
+              ✉️ → fa-envelope
+              🕐 → fa-clock
+
+2.6  Page titles are not unique or inconsistently capitalised
+     File   : index.html (line 6), pricing.html (line 6), wwa.html (line 7)
+     Issue  : index.html and pricing.html both have <title>WorkInSite</title>.
+              wwa.html has <title>WorkInsite</title> — lowercase 's' is a typo.
+              Identical titles hurt SEO and browser tab identification.
+     Fix    : Use unique descriptive titles:
+              index.html   → "WorkInSite — Construction Management App"
+              pricing.html → "Pricing — WorkInSite"
+              wwa.html     → "Who We Are — WorkInSite"
+              Fix the capitalisation typo in wwa.html.
+
+--------------------------------------------------------------------------------
+SECTION 3 — CONTENT AND STRUCTURAL ISSUES
+Priority: P2
+--------------------------------------------------------------------------------
+
+3.1  Two separate "Features" sections appear back-to-back
+     File   : index.html, lines 88–189
+     Issue  : The page has:
+              (a) A "Features Built for Efficiency" section with a 15-item
+                  checklist, a "WorkInSite Software for Mobile Devices"
+                  subsection, and three feature cards.
+              (b) Immediately after, the full "Explore WorkInSite Features"
+                  section loaded from features.html.
+              A visitor scrolling down hits two feature showcases in a row,
+              which feels repetitive and dilutes the impact of both.
+     Fix    : Consolidate. Option A: Remove the first features section entirely
+              and let features.html carry the full story. Option B: Keep the
+              first section as a brief three-card teaser and anchor a "See all
+              features" CTA directly into the features.html section below
+              (using the existing #wf-section id).
+
+3.2  "WorkInSite Software for Mobile Devices" subsection has an empty mockup
+     File   : index.html, lines 135–138
+     Issue  : The right column contains only <div class="phone-mockup mx-auto">
+              </div> — an empty div with no image or content. This renders as
+              blank space.
+     Fix    : Add a real screenshot or illustration, or remove the empty column
+              and make the checklist full-width.
+
+3.3  Feature checklist contains generic/inaccurate items
+     File   : index.html, lines 115–131
+     Issue  : The 15-item checklist includes items like "Recording vacation
+              requests", "View/download pay slips as a PDF", "Creation of
+              shipping notices", and "Retrieving device locations" — these
+              appear to be generic construction software features that may not
+              apply to WorkInSite. Some items (e.g., "pay slips") contradict
+              the actual product focus (attendance + site management + materials).
+     Fix    : Replace the checklist with WorkInSite-specific, accurate bullet
+              points that reflect the actual app capabilities.
+
+3.4  General FAQ section overlaps with the Feature FAQ accordion
+     File   : index.html (lines 240–319) vs features.html (FAQ accordion)
+     Issue  : The portfolio has two FAQ sections:
+              (a) A simple 5-question Bootstrap accordion in index.html, covering
+                  generic questions (create first site, offline mode, reports).
+              (b) A detailed 25-question feature-specific accordion in
+                  features.html with video references.
+              Some questions are near-duplicates ("Is WorkInSite available
+              offline?" appears in both).
+     Fix    : Differentiate clearly. Option A: Remove the simple FAQ from
+              index.html and rely entirely on the feature FAQ below. Option B:
+              Rename the index.html FAQ to "Quick Questions" and keep it to
+              2–3 high-level questions only (pricing, trial, support), pointing
+              users to the feature FAQ for detailed how-to questions.
+
+3.5  Contact form has no visible backend or action
+     File   : index.html, line 343
+     Issue  : <form id="contactForm" novalidate> has no action attribute and
+              no visible email service integration. Submitting the form likely
+              does nothing, or silently fails.
+     Fix    : Integrate a form submission service (Formspree, EmailJS, or a
+              backend endpoint) and confirm the success message actually
+              triggers after a real submission.
+
+3.6  "Who We Are" page inconsistencies
+     File   : wwa.html
+     Issue  : Title typo ("WorkInsite" vs "WorkInSite"), different CSS variable
+              names, and the page loads Font Awesome and Bootstrap via CDN but
+              does not load header.html or footer.html via jQuery .load() — so
+              it has no navigation bar or footer, breaking the site's consistent
+              chrome.
+     Fix    : Add jQuery and the standard .load() calls to wwa.html:
+              $('#head_content').load('header.html');
+              $('#foot_content').load('footer.html');
+              Add a <div id="head_content"> and <div id="foot_content">
+              placeholder. Fix the title typo.
+
+3.7  Twitter (X) social icon is outdated
+     File   : footer.html, line 110
+     Issue  : Uses <i class="fab fa-twitter"> which renders the old Twitter
+              bird icon. Twitter rebranded to X in 2023.
+     Fix    : Change to <i class="fab fa-x-twitter"> (available in FA 6.1+)
+              or update Font Awesome to a stable 6.x release that includes it.
+
+--------------------------------------------------------------------------------
+SECTION 4 — NAVIGATION AND USER FLOW
+Priority: P2–P3
+--------------------------------------------------------------------------------
+
+4.1  Active nav link does not reflect current page on load
+     File   : converted-script.js, lines 14–47
+     Issue  : The script adds the 'active' class when a nav link is clicked,
+              but on page load — especially on subpages like pricing.html or
+              wwa.html — no link is marked active. The user has no visual cue
+              of where they are.
+     Fix    : On DOMContentLoaded, compare each nav link's href to
+              window.location.href (or pathname) and add 'active' to the
+              matching link.
+
+4.2  Navigation mixes in-page anchors and separate pages inconsistently
+     File   : header.html, lines 393–415
+     Issue  : Some links (Features, Download, FAQs, Contact) are anchors on
+              index.html (index.html#features etc.). Others (Who We Are, Pricing)
+              are separate pages. When a user is on pricing.html and clicks
+              "Features", they're taken to index.html#features — which works
+              but causes a full page reload. This is expected, but no visual
+              distinction is made between in-page links and page links.
+     Fix    : No structural change needed, but ensure the active-link logic
+              (4.1 fix) handles both anchor-based and page-based links correctly.
+
+4.3  "Request Demo" CTA in nav links to the Contact section
+     File   : header.html, line 411
+     Issue  : The nav CTA says "Request Demo" but links to index.html#contact —
+              a general contact form. There is no dedicated demo request flow.
+     Fix    : Either add a "Demo" subject option that pre-selects in the contact
+              form (can be done via a URL parameter), or rename the button to
+              "Contact Us" to match what it actually does.
+
+--------------------------------------------------------------------------------
+SECTION 5 — FEATURES SECTION (features.html)
+Priority: P3
+--------------------------------------------------------------------------------
+
+5.1  "START HERE" featured card always opens the first video (T[0])
+     File   : features.html, JS lines ~310–312
+     Issue  : Both the "View feature" button and the play icon trigger
+              openVideo(T[0]) — hardcoded to the App Overview video. The
+              featured card text ("Discover the WorkInSite features") is also
+              generic and not tied to any specific video.
+     Fix    : Either make the featured card dynamically link to the first
+              featured video, or update the button label and description to
+              clearly say "Watch the App Overview" so users know what they
+              will see.
+
+5.2  Category group heading "Site management" appears as a single group
+     for two separate featured videos (Offline + future videos)
+     File   : features.html
+     Issue  : With the current 6 featured videos, "Site management" has only
+              one card (Offline Features). When a second Site management video
+              is added, two cards will appear in a grid of 2 — which is fine.
+              However, the group heading says "Site management" while the other
+              groups say "Getting started", "Workforce", "Materials". The
+              capitalisation is inconsistent ("Site management" vs "Getting
+              started" — both correct as sentence case, but visually different
+              from "Workforce" and "Materials" which are single words).
+     Fix    : Minor: standardise the category heading capitalisation. The group
+              headings come directly from the G array category strings, so
+              this requires updating the category names in T objects and G array.
+
+5.3  "Explore Each Feature" FAQ title can be confused with the main FAQ section
+     File   : features.html, line 170–172
+     Issue  : The section is headed "Explore Each Feature" with sub-title
+              "Choose a feature below to view its explanation and the related
+              feature video." This is accurate, but on the full page it appears
+              after the general "Frequently Asked Questions" section in index.html
+              and could cause confusion about what the two FAQ-style sections are.
+     Fix    : Rename the features.html FAQ section to something more distinct:
+              "Feature Guide" or "How-To Videos by Feature" to separate it
+              conceptually from the general FAQs above it.
+
+5.4  FAQ items with no matching video show "Video coming soon" in every dropdown
+     File   : features.html
+     Issue  : 10 of the 25 FAQ items have no corresponding T entry (material
+              warehouse, leads, timesheets etc.), so they all show the same
+              "Related feature video — Video coming soon" placeholder panel.
+              This is correct behaviour now, but as the FAQ list grows it looks
+              repetitive.
+     Fix    : No code change needed now. When videos for these features are
+              ready, add their T entries with featured:false and the videoId
+              will auto-populate. This is working as designed.
+
+--------------------------------------------------------------------------------
+SECTION 6 — TECHNICAL DEBT AND PERFORMANCE
+Priority: P2–P3
+--------------------------------------------------------------------------------
+
+6.1  Font Awesome loaded as 6.0.0-beta3 (outdated pre-release)
+     File   : index.html, line 11
+     Issue  : Version 6.0.0-beta3 is a pre-release from 2021. The stable
+              release of FA 6 has been available since 2022. The beta may be
+              missing icons (fa-x-twitter, newer icons) and may have minor
+              rendering differences.
+     Fix    : Update to the latest stable version of Font Awesome 6 (6.5.x+).
+
+6.2  Orphaned local CSS/JS libraries not used
+     File   : css/ and js/ directories
+     Issue  : The project contains local copies of:
+              css/all.min.css, css/6.0.0/all.min.css, css/6.0.0/beta/all.min.css
+              css/bootstrap.min.css, js/bootstrap.bundle.min.js
+              All of these are unused — the portfolio loads CDN versions.
+              They add folder clutter and could cause confusion.
+     Fix    : Delete the css/ and js/ directories entirely. All dependencies
+              are loaded via CDN.
+
+6.3  "WorkInSite – Video FAQ.html" and "feature.html" are orphaned old files
+     File   : Project root
+     Issue  : WorkInSite – Video FAQ.html is the first-iteration design file
+              from earlier in this project's history. feature.html is an old
+              features page. Neither is linked or used. They sit in the project
+              root and add noise.
+     Fix    : Delete both files. Keep features.html (the current active file).
+
+6.4  No meta description or Open Graph tags on any page
+     File   : All HTML files
+     Issue  : None of the pages have <meta name="description">, <meta property=
+              "og:title">, <meta property="og:image">, or other SEO/social tags.
+              When the portfolio URL is shared on WhatsApp, LinkedIn etc., it
+              will show no preview image or description.
+     Fix    : Add at minimum to index.html:
+              <meta name="description" content="WorkInSite — mobile construction
+              management. Track sites, attendance, materials and payments.">
+              Add og:title, og:description, og:image for social sharing.
+
+6.5  jQuery loaded in <head>, but .load() calls are at end of <body>
+     File   : index.html, lines 14 and 456–460
+     Issue  : Loading jQuery in <head> (line 14) while the .load() calls are
+              at the bottom of <body> is functional, but it means jQuery
+              blocks HTML parsing on initial load. This delays the first
+              content render.
+     Fix    : Move the jQuery <script> tag to just before the closing </body>
+              tag, alongside the other scripts. The .load() calls already sit
+              there so the order is correct.
+
+6.6  features.html uses a different font (Inter) loaded inline
+     File   : features.html, line 1
+     Issue  : The features fragment loads its own Google Fonts link for Inter.
+              When jQuery injects the fragment into the page, this <link> tag
+              lands inside <div id="wf_content"> — not inside <head>. Modern
+              browsers handle this, but it is non-standard and may cause a
+              flash of unstyled text (FOUT) since the font loads after the
+              section renders.
+     Fix    : Move the Inter font <link> to index.html's <head> alongside the
+              other CDN links (after line 12), and remove it from features.html.
+
+6.7  pricing.html and wwa.html do not follow the shared header/footer pattern
+     File   : pricing.html, wwa.html
+     Issue  : index.html uses jQuery .load() to inject header.html and footer.html
+              for consistent site chrome. pricing.html and wwa.html appear to
+              not use this pattern — they would render without the navigation
+              bar or footer, or have their own inline copies.
+     Fix    : Add jQuery and the standard load calls to both pages:
+              <div id="head_content"></div>
+              <div id="foot_content"></div>
+              And in a <script> at the bottom:
+              $('#head_content').load('header.html');
+              $('#foot_content').load('footer.html');
+
+--------------------------------------------------------------------------------
+SECTION 7 — ACCESSIBILITY
+Priority: P3
+--------------------------------------------------------------------------------
+
+7.1  Hero phone image has empty alt attribute
+     File   : index.html, line 69
+     Issue  : <img src="images/frontUI.jpg" alt=""> — no description for
+              screen readers. Decorative images should have alt="" (which this
+              has), BUT this image is likely meaningful content (a product
+              screenshot) and should have a descriptive alt text.
+     Fix    : alt="WorkInSite mobile app — attendance tracking screen"
+
+7.2  Multiple <h1> tags on the same page
+     File   : index.html
+     Issue  : The page contains at least three <h1> elements:
+              - "WorkInSite" / "Your Site's Insight" (hero title)
+              - "Features Built for Efficiency" (line 95)
+              - "WorkInSite Software for Mobile Devices" (line 109)
+              - "Download WorkInSite" (line 202)
+              - "Get In Touch" (line 325)
+              Using <h1> for every section heading breaks document outline and
+              hurts SEO. Only the page's primary heading should be <h1>.
+     Fix    : Keep one <h1> for the hero title. Change all section headings
+              to <h2>. Use <h3> for card and sub-section titles.
+
+7.3  Contact icon wrappers lack accessible labels
+     File   : index.html, lines 390–428
+     Issue  : The emoji icon containers (📍, 📞 etc.) have no aria-label or
+              role. Screen readers will announce the emoji name, which may be
+              verbose ("pushpin", "telephone receiver").
+     Fix    : When replacing with Font Awesome icons (see 2.5), add
+              aria-hidden="true" to the icon and ensure the heading text
+              beside it ("Location", "Phone") carries the accessible label.
+
+7.4  Scroll-to-top button has correct aria-label but no visible label
+     File   : index.html, line 444
+     Issue  : The button has aria-label="Scroll to top" (good) but only
+              contains an arrow icon. This is accessible, but the button
+              may not be visible enough — ensure it has sufficient colour
+              contrast in the CSS.
+     Fix    : Verify the button background and icon have at least 4.5:1
+              contrast ratio in converted-styles.css.
+
+--------------------------------------------------------------------------------
+SECTION 8 — MINOR POLISH
+Priority: P4
+--------------------------------------------------------------------------------
+
+8.1  Copyright year is static (2025)
+     File   : footer.html, line 140
+     Issue  : © 2025 WorkInSite — will display the wrong year in 2026+.
+     Fix    : Use JavaScript to render the current year:
+              <p>&copy; <span id="copy-year"></span> WorkInSite...</p>
+              document.getElementById('copy-year').textContent =
+                new Date().getFullYear();
+
+8.2  Feature badge text in hero ("Free Download", "Secure & Private")
+     duplicates the Download section's trust badges
+     File   : index.html, lines 52–61 and lines 223–232
+     Issue  : Both sections show identical trust indicator text. This feels
+              repetitive rather than reinforcing.
+     Fix    : Differentiate them. Hero badges: "Free 90-Day Trial" and
+              "No Installation Required". Download section: "Free Download"
+              and "GPS Verified Attendance".
+
+8.3  Hero description text is very generic
+     File   : index.html, line 37–39
+     Issue  : "Transform your site operations with WorkInSite – the mobile-first
+              solution that puts professional workforce management tools in your
+              pocket. Your site, your control, anywhere." This could describe
+              any field service app. It doesn't mention construction specifics.
+     Fix    : Make it specific:
+              "WorkInSite helps construction teams track daily attendance,
+              manage materials, assign tasks and generate reports — all from
+              a mobile device, even without internet."
+
+8.4  Download section shows both iOS and Android buttons equally
+     for all users
+     File   : index.html, lines 214–221
+     Issue  : On a Samsung Android phone, the iOS button is prominent and
+              equal in size. On an iPhone, the Android button is equally
+              prominent. The recommended-for-your-device option is not visually
+              differentiated.
+     Fix    : Use navigator.userAgent to detect the OS on load and visually
+              highlight the relevant button (larger, with a "Recommended for
+              your device" label), keeping the other button smaller/secondary.
+
+8.5  FAQ section in index.html uses <br> tags for formatting answers
+     File   : index.html, line 260
+     Issue  : Answer text uses <br> for line breaks inside a <p> tag
+              ("1) Open the WorkInSite app.<br> 2) Tap the yellow...").
+              This is semantically incorrect — numbered steps should be an
+              ordered list.
+     Fix    : Replace <br>-separated numbered text with a proper <ol><li>
+              structure for better readability and semantics.
+
+8.6  "Professional Tools for Modern Teams" section has only 3 feature cards
+     File   : index.html, lines 149–178
+     Issue  : Only Site Management, Attendance, and Reports are shown as
+              feature cards. WorkInSite also covers Materials, Transactions,
+              Offline Mode, and Task Management — none of which appear here.
+     Fix    : Either expand to 6 cards (covering more of the product), or
+              rename this section to "Core Capabilities" and keep it to 3
+              genuinely differentiating highlights with more specific copy.
+
+--------------------------------------------------------------------------------
+SUMMARY TABLE — ALL IMPROVEMENTS AT A GLANCE
+--------------------------------------------------------------------------------
+
+ID    Section                              Priority    Status
+----  -----------------------------------  --------    --------
+1.1   Wrong Play Store link               P1          Needs fix
+1.2   iOS button dead link                P1          Needs fix
+1.3   "System Detection Placeholder" text P1          Needs fix
+1.4   WhatsApp template literal           P1          Needs fix
+1.5   "Explore All Features" wrong href   P1          Needs fix
+1.6   Footer social links dead            P1          Needs fix
+1.7   Footer policy links dead            P1          Needs fix
+1.8   Fake placeholder contact info       P1          Needs fix
+2.1   Purple colour on pricing page       P2          Needs fix
+2.2   Font inconsistency                  P2          Needs fix
+2.3   Duplicate CSS :root variables       P2          Needs fix
+2.4   Fragmented button styles            P2          Needs fix
+2.5   Emoji icons in contact cards        P2          Needs fix
+2.6   Non-unique / mis-capitalised titles P2          Needs fix
+3.1   Two back-to-back feature sections   P2          Needs decision
+3.2   Empty phone mockup in features      P2          Needs fix
+3.3   Inaccurate feature checklist        P2          Needs fix
+3.4   Overlapping FAQ sections            P2          Needs decision
+3.5   Contact form no backend             P2          Needs fix
+3.6   wwa.html missing nav/footer         P2          Needs fix
+3.7   Twitter icon outdated               P3          Needs fix
+4.1   Active nav link not set on load     P2          Needs fix
+4.2   Nav mixes anchors and pages         P3          Informational
+4.3   "Request Demo" leads to contact     P3          Needs decision
+5.1   Featured card hardcoded to T[0]     P3          Needs fix
+5.2   Category name capitalisation        P4          Needs fix
+5.3   "Explore Each Feature" naming       P3          Needs fix
+5.4   "Video coming soon" in FAQ items    P3          Working as designed
+6.1   Font Awesome beta version           P2          Needs fix
+6.2   Unused local CSS/JS files           P3          Clean up
+6.3   Orphaned old HTML files             P3          Clean up
+6.4   No meta description / OG tags       P2          Needs fix
+6.5   jQuery in <head> blocks render      P3          Needs fix
+6.6   Inter font loaded inline in body    P3          Needs fix
+6.7   pricing/wwa missing header/footer   P2          Needs fix
+7.1   Hero image empty alt                P3          Needs fix
+7.2   Multiple <h1> tags per page         P3          Needs fix
+7.3   Contact icons inaccessible          P3          Needs fix (see 2.5)
+7.4   Scroll-to-top colour contrast       P3          Needs verify
+8.1   Static copyright year               P4          Needs fix
+8.2   Duplicate trust badge text          P4          Needs fix
+8.3   Generic hero description            P4          Needs fix
+8.4   Equal download buttons all devices  P4          Needs fix
+8.5   <br> tags for numbered FAQ steps    P4          Needs fix
+8.6   Only 3 cards in feature overview    P4          Needs decision
+
+--------------------------------------------------------------------------------
+RECOMMENDED IMPLEMENTATION ORDER
+--------------------------------------------------------------------------------
+
+Phase 1 — Before sharing publicly (P1 fixes):
+  Fix 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8
+  Clean up 6.2, 6.3
+
+Phase 2 — Design and consistency (P2 fixes):
+  Fix 2.1 (pricing purple), 2.2 (fonts), 2.3 (CSS variables), 2.4 (buttons)
+  Fix 2.5 (emoji icons), 2.6 (page titles)
+  Fix 3.2 (empty mockup), 3.3 (checklist), 3.6 (wwa.html nav/footer)
+  Fix 4.1 (active nav), 6.1 (FA version), 6.4 (meta tags)
+  Decide 3.1 (two feature sections) and 3.4 (overlapping FAQs)
+
+Phase 3 — Polish and accessibility (P3–P4):
+  Remaining fixes in sections 3, 4, 5, 6, 7, 8
+
+================================================================================
+END OF DOCUMENT
+================================================================================

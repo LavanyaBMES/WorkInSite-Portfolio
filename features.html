@@ -1,0 +1,335 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.wf-page{background:#f6f3ea;padding:42px 0 72px;font-family:Inter,Roboto,Arial,sans-serif;color:#4a3b0a}
+.wf-main{width:min(1160px,92%);margin:0 auto}
+.wf-intro{margin-bottom:26px}
+.wf-eyebrow{display:flex;align-items:center;gap:8px;color:#b8860b;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.wf-eyebrow::before{content:"";width:20px;height:2px;background:#fbd21f;flex-shrink:0}
+.wf-h1{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:0 0 10px;color:#4a3b0a;font-weight:800}
+.wf-lead{margin:0;color:#7a6f55;font-size:15px;line-height:1.7;max-width:650px}
+.wf-featured{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;background:#fffdf7;border:1px solid #e8dfc4;border-radius:20px;padding:24px;box-shadow:0 6px 20px rgba(74,59,10,.08);margin:28px 0 34px;overflow:hidden}
+.wf-pill{display:inline-flex;padding:7px 11px;border-radius:30px;background:rgba(251,210,31,.18);color:#8a6500;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:14px}
+.wf-featured-h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.8px;color:#4a3b0a;margin:0 0 9px;font-weight:800}
+.wf-featured-p{font-size:13px;color:#7a6f55;line-height:1.65;margin:0 0 18px;max-width:440px}
+.wf-primary-btn{border:0;background:#fbd21f;color:#2b2200;border-radius:10px;padding:12px 17px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 7px 16px rgba(184,134,11,.18);font-family:inherit;transition:background .15s}
+.wf-primary-btn:hover{background:#e6c200}
+.wf-art{min-height:220px;position:relative;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#fff8dc,#f8edc2 55%,#f2d56c);display:flex;align-items:center;justify-content:center}
+.wf-art::before{content:"";position:absolute;border:24px solid rgba(251,210,31,.22);width:210px;height:210px;border-radius:50%;right:-54px;bottom:-145px}
+.wf-art::after{content:"";position:absolute;border:13px solid rgba(251,210,31,.28);width:72px;height:72px;border-radius:50%;right:30px;top:20px}
+.wf-screen{position:relative;z-index:1;width:165px;height:185px;border:7px solid #2b2200;border-bottom-width:12px;border-radius:24px;background:#fffdf7;box-shadow:0 12px 28px rgba(74,59,10,.2);transform:rotate(5deg);padding:13px 10px}
+.wf-screen-top{height:9px;width:45px;background:#e8dfc4;border-radius:9px;margin:2px auto 15px}
+.wf-screen-tile{height:40px;border-radius:8px;margin:8px 0;background:linear-gradient(100deg,#fff4c7,rgba(251,210,31,.27))}
+.wf-screen-tile:nth-child(3){background:linear-gradient(100deg,#e3f3ea,#b8e8d0)}
+.wf-screen-tile:nth-child(4){background:linear-gradient(100deg,#fff8dc,rgba(251,210,31,.4))}
+.wf-screen-line{height:6px;border-radius:5px;background:#e8dfc4;margin:8px 0;width:85%}
+.wf-screen-line.short{width:54%}
+.wf-art-play{position:absolute;z-index:2;width:58px;height:58px;border:0;border-radius:50%;background:#fbd21f;color:#2b2200;font-size:21px;padding-left:5px;box-shadow:0 0 0 10px rgba(251,210,31,.22);cursor:pointer;line-height:1;font-family:inherit}
+.wf-art-play:hover{background:#e6c200}
+.wf-section-title{font-size:21px;font-weight:800;color:#4a3b0a;margin:0 0 4px}
+.wf-group{margin:28px 0 12px;display:flex;align-items:center;gap:11px;color:#4a3b0a;font-size:16px;font-weight:800}
+.wf-group::after{content:"";height:1px;background:#e8dfc4;flex:1}
+.wf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wf-card{background:#fffdf7;border:1px solid #e8dfc4;border-radius:15px;overflow:hidden;box-shadow:0 4px 14px rgba(74,59,10,.045);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.wf-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(74,59,10,.08)}
+.wf-thumb{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;padding:20px;background:linear-gradient(125deg,var(--wf-t1),var(--wf-t2));isolation:isolate}
+.wf-thumb::before{content:"";position:absolute;width:170px;height:170px;border:20px solid rgba(255,255,255,.25);border-radius:50%;right:-65px;bottom:-110px;z-index:-1}
+.wf-thumb::after{content:"";position:absolute;width:48px;height:48px;border:9px solid rgba(255,255,255,.35);border-radius:50%;right:28px;top:20px;z-index:-1}
+.wf-thumb-label{font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:8px}
+.wf-thumb-title{font-size:clamp(15px,1.7vw,21px);line-height:1.08;letter-spacing:-.6px;font-weight:800;text-transform:uppercase;color:#fffdf7;max-width:74%}
+.wf-thumb-brand{position:absolute;left:20px;bottom:15px;color:rgba(255,255,255,.82);font-size:9px;font-weight:700;letter-spacing:.7px}
+.wf-thumb-device{position:absolute;right:18px;bottom:-18px;width:72px;height:125px;border:5px solid #2b2200;border-radius:15px;background:#fffdf7;box-shadow:0 8px 18px rgba(74,59,10,.25);transform:rotate(7deg);padding:8px 5px}
+.wf-thumb-device::before{content:"";display:block;width:24px;height:4px;border-radius:5px;background:#e8dfc4;margin:0 auto 9px}
+.wf-thumb-device span{display:block;height:15px;border-radius:4px;margin:5px 0;background:#fff4c7}
+.wf-thumb-device span:nth-child(3){background:#e3f3ea}
+.wf-thumb-device span:nth-child(4){background:rgba(251,210,31,.35)}
+.wf-play-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fbd21f;border:3px solid rgba(255,255,255,.85);color:#2b2200;display:grid;place-items:center;padding-left:3px;font-size:16px;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.wf-duration{position:absolute;right:11px;bottom:10px;background:rgba(74,59,10,.78);color:#fffdf7;border-radius:5px;padding:4px 6px;font-size:10px;font-weight:700}
+.wf-card-info{padding:15px 16px 16px}
+.wf-card-category{font-size:10px;color:#b8860b;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.wf-card-title{font-size:14px;line-height:1.4;font-weight:700;color:#4a3b0a;margin:0 0 9px;min-height:40px}
+.wf-card-foot{display:flex;align-items:center;justify-content:space-between;color:#7a6f55;font-size:11px}
+.wf-watch-btn{border:0;background:none;color:#b8860b;font:700 11px Inter,Roboto,Arial,sans-serif;cursor:pointer;padding:4px 0}
+.wf-watch-btn:disabled{opacity:.5;cursor:default;color:#7a6f55}
+.wf-faq-section{margin-top:54px;padding-top:30px;border-top:1px solid #e8dfc4}
+.wf-faq-eyebrow{display:flex;align-items:center;gap:8px;color:#b8860b;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.wf-faq-eyebrow::before{content:"";width:20px;height:2px;background:#fbd21f;flex-shrink:0}
+.wf-faq-title{font-size:21px;font-weight:800;color:#4a3b0a;margin:0 0 6px}
+.wf-faq-subtitle{margin:0 0 18px;color:#7a6f55;font-size:13px;line-height:1.65}
+.wf-faq-list{display:grid;gap:10px}
+.wf-faq-item{background:#fffdf7;border:1px solid #e8dfc4;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(74,59,10,.045)}
+.wf-faq-item.open{border-color:#d9b52d}
+.wf-faq-q{width:100%;display:flex;align-items:center;gap:14px;padding:17px 18px;border:0;background:#fff8dc;color:#4a3b0a;text-align:left;font:600 14px Inter,Roboto,Arial,sans-serif;cursor:pointer;font-family:inherit}
+.wf-faq-q:hover{background:#fff1b8}
+.wf-faq-q-text{flex:1;text-align:left}
+.wf-faq-chevron{color:#8a6500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s ease}
+.wf-faq-item.open .wf-faq-chevron{transform:rotate(180deg)}
+.wf-faq-answer{display:none;padding:0 18px 14px;color:#7a6f55;font-size:13px;line-height:1.65}
+.wf-faq-item.open .wf-faq-answer{display:block}
+.wf-faq-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding-top:14px}
+.wf-faq-col-text{}
+.wf-faq-answer p{margin:0 0 10px}
+.wf-faq-answer ol{margin:0;padding-left:22px}
+.wf-faq-answer li{padding:3px 0}
+.wf-faq-answer li::marker{color:#a47b00;font-weight:700}
+.wf-faq-video{margin:0}
+.wf-faq-video-frame{width:100%;aspect-ratio:16/9;background:#171717;border-radius:11px;overflow:hidden}
+.wf-faq-video-frame iframe{width:100%;height:100%;border:0;display:block}
+.wf-faq-video-ph{width:100%;aspect-ratio:16/9;border-radius:11px;background:linear-gradient(135deg,#fff4c7,#f4dfa0);display:flex;align-items:center;justify-content:center;gap:14px;color:#5d4a0c}
+.wf-faq-video-ph strong{display:block;font-size:13px}
+.wf-faq-video-ph small{display:block;color:#8a7740;font-size:11px;margin-top:4px}
+.wf-faq-play-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:#fbd21f;color:#4a3b0a;box-shadow:0 0 0 7px rgba(251,210,31,.22);flex-shrink:0}
+.wf-modal{display:none;position:fixed;inset:0;background:rgba(10,10,35,.82);z-index:9999;align-items:center;justify-content:center;padding:22px}
+.wf-modal.open{display:flex}
+.wf-modal-panel{width:min(900px,100%);background:#fffdf7;border-radius:16px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.3)}
+.wf-modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e8dfc4;gap:12px}
+.wf-modal-title{font-size:14px;font-weight:700;color:#4a3b0a;margin:0}
+.wf-modal-close{width:34px;height:34px;border:0;border-radius:50%;background:#f0ebe0;color:#4a3b0a;font-size:21px;cursor:pointer;display:grid;place-items:center;line-height:1}
+.wf-player{aspect-ratio:16/9;background:#111;display:grid;place-items:center;color:#fffdf7}
+.wf-player iframe{width:100%;height:100%;border:0}
+.wf-player-ph{text-align:center;padding:28px}
+.wf-player-ph strong{display:block;font-size:18px;margin-bottom:8px;color:#fffdf7}
+.wf-player-ph p{font-size:13px;color:#c0bdb0;line-height:1.6;max-width:440px;margin:0 auto}
+@media(max-width:900px){.wf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .wf-main{width:91%}
+  .wf-featured{grid-template-columns:1fr;padding:20px;gap:16px}
+  .wf-art{min-height:190px}
+  .wf-screen{height:160px;width:145px}
+.wf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .wf-faq-row{grid-template-columns:1fr}
+  .wf-thumb{padding:12px}
+  .wf-thumb-title{font-size:15px;max-width:82%}
+  .wf-thumb-device{width:54px;height:98px;right:8px;bottom:-15px}
+  .wf-thumb-brand{font-size:8px}
+  .wf-play-overlay{width:40px;height:40px}
+  .wf-card-info{padding:12px}
+  .wf-card-title{font-size:12px;min-height:50px}
+}
+@media(max-width:390px){.wf-grid{grid-template-columns:1fr}.wf-thumb-title{font-size:20px}.wf-card-title{font-size:14px;min-height:0}}
+</style>
+
+<section id="wf-section" class="wf-page">
+  <div class="wf-main">
+    <div class="wf-intro">
+      <div class="wf-eyebrow">Explore WorkInSite</div>
+      <h2 class="wf-h1">Explore WorkInSite Features</h2>
+      <p class="wf-lead">Discover how WorkInSite helps you manage construction projects, site activities, workforce, materials, transactions and reports. Select a feature to see how it works.</p>
+    </div>
+
+    <div class="wf-featured" aria-labelledby="wf-feat-title">
+      <div>
+        <span class="wf-pill">START HERE</span>
+        <h3 class="wf-featured-h2" id="wf-feat-title">Discover the WorkInSite features</h3>
+        <p class="wf-featured-p">See how WorkInSite features help you manage construction projects, sites, materials, workforce and transactions.</p>
+        <button class="wf-primary-btn" id="wf-feat-btn" type="button">&#9654;&nbsp; View feature</button>
+      </div>
+      <div class="wf-art">
+        <div class="wf-screen">
+          <div class="wf-screen-top"></div>
+          <div class="wf-screen-tile"></div>
+          <div class="wf-screen-tile"></div>
+          <div class="wf-screen-tile"></div>
+          <div class="wf-screen-line"></div>
+          <div class="wf-screen-line short"></div>
+          <div class="wf-screen-line"></div>
+        </div>
+        <button class="wf-art-play" id="wf-feat-icon" type="button" aria-label="View WorkInSite feature">&#9654;</button>
+      </div>
+    </div>
+
+    <h2 class="wf-section-title">Explore Features</h2>
+    <div id="wf-groups"></div>
+
+    <div class="wf-faq-section">
+      <div>
+        <div class="wf-faq-eyebrow">Feature details</div>
+        <h2 class="wf-faq-title">Explore Each Feature</h2>
+        <p class="wf-faq-subtitle">Choose a feature below to view its explanation and the related feature video.</p>
+      </div>
+      <div class="wf-faq-list" id="wf-faq-list"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wf-modal" id="wf-modal" role="dialog" aria-modal="true" aria-labelledby="wf-modal-title">
+  <div class="wf-modal-panel">
+    <div class="wf-modal-head">
+      <h2 class="wf-modal-title" id="wf-modal-title">Feature video</h2>
+      <button class="wf-modal-close" id="wf-modal-close" type="button" aria-label="Close video">&times;</button>
+    </div>
+    <div class="wf-player" id="wf-player"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var T=[
+  {featured:true, id:"workinsite-overview",    category:"Getting started",  title:"What is WorkInSite and how do I get started?",description:"Introduction to the WorkInSite application and its main tracking screens.",art:"WORKINSITE OVERVIEW",tone:["#6b560d","#6968c8"],videoId:""},
+  {featured:true, id:"create-site",             category:"Getting started",  title:"How do I create a site?",description:"Create a contact and client, then set up a construction site.",art:"CREATE A SITE",tone:["#c99a08","#fbd21f"],videoId:""},
+  {featured:false,id:"create-roles-users",      category:"Account & access", title:"How do I create roles and manage users?",description:"Create roles, configure page-level permissions and manage users.",art:"ROLES & USERS",tone:["#30246f","#8068c8"],videoId:""},
+  {featured:false,id:"create-account-login",    category:"Account & access", title:"How do I create an account or log in?",description:"Register an organisation and securely log in to WorkInSite.",art:"LOGIN & REGISTER",tone:["#314b8f","#6c9bdc"],videoId:""},
+  {featured:false,id:"upgrade-plan-add-sites",  category:"Account & access", title:"How do I upgrade my plan or add sites?",description:"View your plan, site access levels and available add-ons.",art:"SUBSCRIPTION",tone:["#6b367d","#d06b9e"],videoId:""},
+  {featured:false,id:"create-worker-category",  category:"Workforce",        title:"How do I create a worker category?",description:"Set up units, work types and worker roles.",art:"WORKER CATEGORY",tone:["#087c79","#45b8a8"],videoId:""},
+  {featured:true, id:"add-worker",              category:"Workforce",        title:"How do I add a worker?",description:"Create a worker using a contact and worker category.",art:"ADD A WORKER",tone:["#245a87","#66a7cb"],videoId:""},
+  {featured:true, id:"daily-attendance",        category:"Workforce",        title:"How do I mark daily attendance?",description:"Record worker attendance, work details and attendance splits.",art:"DAILY ATTENDANCE",tone:["#185c82","#58a6c7"],videoId:""},
+  {featured:false,id:"assign-task-supervisor",  category:"Workforce",        title:"How do I assign a task to a supervisor?",description:"Select a site, set task priority and assign it to a supervisor or engineer.",art:"TASK MANAGEMENT",tone:["#4d3988","#9c7bd3"],videoId:""},
+  {featured:false,id:"track-curing",            category:"Site management",  title:"How do I track curing on a site?",description:"Create curing types and record start and end dates for site curing.",art:"SITE CURING",tone:["#187b86","#71c6c4"],videoId:""},
+  {featured:true, id:"record-material-purchase",category:"Materials",        title:"How do I record a material purchase?",description:"Create suppliers and materials, then record quantity, rate, discount and additional charges.",art:"MATERIAL PURCHASE",tone:["#d6a900","#f4d76c"],videoId:""},
+  {featured:false,id:"material-usage-transfer", category:"Materials",        title:"How do I manage material usage and site transfers?",description:"Record material usage or transfer material between sites to keep stock accurate.",art:"MATERIAL USAGE",tone:["#bd4b32","#f19a72"],videoId:""},
+  {featured:false,id:"add-payment",             category:"Finance & reports",title:"How do I add a payment?",description:"Record payments for a client, supplier or worker using the available payment methods.",art:"TRANSACTIONS",tone:["#8c3c79","#d67caf"],videoId:""},
+  {featured:false,id:"view-reports",            category:"Finance & reports",title:"What reports can I view in WorkInSite?",description:"Understand Worker, Available Material and Supervisor Attendance reports.",art:"REPORTS",tone:["#26528b","#75a4d7"],videoId:""},
+  {featured:true, id:"offline-features",        category:"Site management",  title:"Can I use WorkInSite without an internet connection?",description:"Learn which activities can be created offline and how they sync when connectivity returns.",art:"OFFLINE FEATURES",tone:["#26745a","#79c59c"],videoId:""}
+];
+var G=["Getting started","Site management","Workforce","Materials","Finance & reports","Account & access"];
+var F=[
+  {videoRef:"create-account-login",    q:"How do I create an account or log in?",a:"Register with your Name, Phone, Organisation and a PIN. Verify your phone number using OTP. To log in again, use your Phone Number and PIN.",s:["Enter your registration details","Verify the phone number with OTP","Log in using your Phone Number and PIN"]},
+  {videoRef:"create-roles-users",      q:"How do I create roles and manage users?",a:"Control who can see and do what in your WorkInSite account.",s:["Create a role","Assign page-level permissions","Add and manage users","View your subscription plan"]},
+  {videoRef:"create-site",             q:"How do I create a site?",a:"Set up a construction site from start to finish.",s:["Create a Contact, then a Client","Add Location and Wage Type","Assign Supervisor / Engineer","Set the Site Status"]},
+  {videoRef:"faq-free-trial",          q:"How does the free trial work?",a:"The free trial provides 90 days, 2 sites and full access at no cost. Each site gets 5 GB storage and 1000 GPS hits free. The trial ends early if either limit is crossed.",s:[]},
+  {videoRef:"create-worker-category",  q:"How do I create a worker category?",a:"Organise your workforce by units, work types and roles.",s:["Create a Unit","Add a Work Type linked to that Unit","Add a Worker Role with Salary and Hours per Shift"]},
+  {videoRef:"add-worker",              q:"How do I add a worker?",a:"Link a worker to a Contact and a Worker Category. You can edit the role cost later.",s:["Pick or create a Contact","Choose the Worker Category","Save and edit role cost if needed"]},
+  {videoRef:"record-material-purchase",q:"How do I record a material purchase?",a:"Track what you buy, from whom, and at what cost.",s:["Create a Supplier","Create a Material","Add Purchase Materials with Quantity, Rate, Discount and Additional Charges"]},
+  {videoRef:"material-usage-transfer", q:"How do I log material used or move it between sites?",a:"Keep site stock accurate.",s:["Log material used on a site","Or shift material from one site to another"]},
+  {videoRef:"track-curing",            q:"How do I track curing on a site?",a:"Monitor curing activity by dates.",s:["Create a Curing Type","Add curing for a site with Start and End dates"]},
+  {videoRef:"daily-attendance",        q:"How do I mark daily attendance?",a:"Location is captured automatically when you save.",s:["Create Work Mode and Shift first","Choose Site, Wage Type, Work Type, Worker, Work Mode and Worked Quantity","Add an Attendance Split: Worker Role, Shift, No of Persons","Save"]},
+  {videoRef:"assign-task-supervisor",  q:"How do I assign a task to a supervisor?",a:"The assigned user gets a notification right away.",s:["Select the Site (loads its Supervisors / Engineers)","Set the Priority","Assign to one of them"]},
+  {videoRef:"offline-features",        q:"Can I use the app without internet?",a:"Yes. Attendance, Purchase and Task can be created offline. They save locally and sync automatically when you are back online.",s:[]},
+  {videoRef:"add-payment",             q:"How do I add a payment?",a:"Record payments for a Client (split across sites if needed), Supplier or Worker.",s:["Choose Client, Supplier or Worker","Enter the Amount","Pick Cash, Cheque, Bank Transfer or UPI"]},
+  {videoRef:"view-reports",            q:"What reports can I see?",a:"Use reports to keep an eye on work and site activity.",s:["Worker Report: wage and work summary","Available Material Report: stock per site","Supervisor Attendance Report: check-in / check-out activity"]},
+  {videoRef:"upgrade-plan-add-sites",  q:"How do I upgrade my plan or add sites?",a:"View your plan and site access levels, add sites or add-ons, and continue to payment.",s:[]},
+  {videoRef:"faq-material-requests",   q:"How do I manage material requests and material inventory?",a:"Use the material request and inventory features to follow material requirements and stock status for your site.",s:["Open the Material section","Review material requests and their status","Check available inventory and update material records"]},
+  {videoRef:"faq-material-warehouse",  q:"How do I manage material warehouse?",a:"Use the warehouse area to review and manage stored materials.",s:["Open the Material Warehouse section","Review the available material stock","Update the required warehouse records"]},
+  {videoRef:"faq-material-transfer",   q:"How do I transfer material from one project to another?",a:"Transfer materials between projects to keep the stock records up to date.",s:["Open the material transfer option","Select the source and destination projects","Choose the material and quantity","Review and save the transfer"]},
+  {videoRef:"faq-material-return",     q:"How do I return material to a vendor?",a:"Record materials returned to a vendor and keep the return details for reference.",s:["Open the material return option","Select the vendor and relevant purchase","Enter the material and return quantity","Save the return details"]},
+  {videoRef:"faq-staff-attendance",    q:"How do I manage staff and worker attendance?",a:"Manage workforce records and monitor attendance from the workforce and attendance sections.",s:["Open the Staff / Worker section","Review worker details","Open Attendance to view or record daily attendance"]},
+  {videoRef:"faq-site-equipment",      q:"How do I manage site equipment?",a:"Use the site equipment section to maintain equipment details for a project.",s:["Open the Site Equipment section","Add or select the equipment","Update the required equipment details"]},
+  {videoRef:"faq-leads-quotations",    q:"How do I manage leads and quotations?",a:"Track leads and prepare quotations using the relevant business sections.",s:["Open the Leads section and review lead details","Create or update a lead","Prepare and save the related quotation"]},
+  {videoRef:"faq-timesheet",           q:"How do I create a timesheet?",a:"Use the timesheet feature to record and review work time.",s:["Open the Timesheet section","Select the relevant site and date","Enter the time details","Save the timesheet"]},
+  {videoRef:"faq-debit-notes",         q:"How do I return materials to vendors and create debit notes?",a:"Record the vendor material return and create the corresponding debit note when applicable.",s:["Open the material return / debit note section","Select the vendor and purchase details","Enter the returned material and quantity","Review and save the debit note"]},
+  {videoRef:"faq-site-manager-work",   q:"What can I do in Site Manager Work?",a:"Site Manager Work brings together the work-related activities available to a site manager.",s:["Open the Site Manager Work section","Choose the activity you need to manage","Review and update the relevant site information"]}
+];
+
+var wfGroups=document.getElementById("wf-groups");
+var wfModal=document.getElementById("wf-modal");
+var wfPlayer=document.getElementById("wf-player");
+var wfModalTitle=document.getElementById("wf-modal-title");
+
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function makeCard(v,idx){
+  var has=Boolean(v.videoId.trim());
+  return '<article class="wf-card" data-idx="'+idx+'">'
+    +'<div class="wf-thumb" style="--wf-t1:'+v.tone[0]+';--wf-t2:'+v.tone[1]+'">'
+    +'<div><div class="wf-thumb-label">WorkInSite feature</div><div class="wf-thumb-title">'+esc(v.art)+'</div></div>'
+    +'<div class="wf-thumb-device" aria-hidden="true"><span></span><span></span><span></span><span></span></div>'
+    +(has?'<span class="wf-play-overlay" aria-hidden="true">&#9654;</span>':'')
+    +'<span class="wf-duration">'+(has?'VIDEO':'COMING SOON')+'</span>'
+    +'</div>'
+    +'<div class="wf-card-info">'
+    +'<div class="wf-card-category">'+esc(v.category)+'</div>'
+    +'<h3 class="wf-card-title">'+esc(v.title)+'</h3>'
+    +'<div class="wf-card-foot"><span>'+(has?'View feature':'Video coming soon')+'</span>'
+    +'<button class="wf-watch-btn" type="button" data-idx="'+idx+'" '+(has?'':'disabled')+'>'+(has?'Watch video &#8599;':'Coming soon')+'</button>'
+    +'</div></div></article>';
+}
+
+function render(){
+  var html='';
+  G.forEach(function(cat){
+    var items=[];
+    T.forEach(function(v,i){
+      if(v.featured&&v.category===cat)items.push({v:v,i:i});
+    });
+    if(!items.length)return;
+    html+='<section class="wf-video-group"><h3 class="wf-group">'+esc(cat)+'</h3><div class="wf-grid">'
+      +items.map(function(x){return makeCard(x.v,x.i)}).join('')+'</div></section>';
+  });
+  wfGroups.innerHTML=html;
+}
+
+function openVideo(v){
+  wfModalTitle.textContent=v.title;
+  if(v.videoId.trim()){
+    var fr=document.createElement('iframe');
+    fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.videoId)+'?autoplay=1&rel=0';
+    fr.title=v.title;
+    fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    fr.allowFullscreen=true;
+    while(wfPlayer.firstChild)wfPlayer.removeChild(wfPlayer.firstChild);
+    wfPlayer.appendChild(fr);
+  }else{
+    wfPlayer.innerHTML='<div class="wf-player-ph"><strong>Video coming soon</strong><p>This feature video has not been published yet.</p></div>';
+  }
+  wfModal.classList.add('open');
+  document.getElementById('wf-modal-close').focus();
+}
+
+function closeVideo(){
+  wfModal.classList.remove('open');
+  wfPlayer.innerHTML='';
+}
+
+wfGroups.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-idx]');
+  if(btn&&!btn.disabled)openVideo(T[Number(btn.dataset.idx)]);
+});
+document.getElementById('wf-feat-btn').addEventListener('click',function(){openVideo(T[0])});
+document.getElementById('wf-feat-icon').addEventListener('click',function(){openVideo(T[0])});
+document.getElementById('wf-modal-close').addEventListener('click',closeVideo);
+wfModal.addEventListener('click',function(e){if(e.target===wfModal)closeVideo()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wfModal.classList.contains('open'))closeVideo()});
+
+var faqRoot=document.getElementById('wf-faq-list');
+faqRoot.addEventListener('click',function(e){
+  var btn=e.target.closest('.wf-faq-q');
+  if(!btn)return;
+  var item=btn.closest('.wf-faq-item');
+  var open=item.classList.toggle('open');
+  btn.setAttribute('aria-expanded',String(open));
+});
+
+function buildFaq(){
+  faqRoot.innerHTML=F.map(function(item,idx){
+    var vid=item.videoId||'';
+    var vPanel=vid&&vid.trim()
+      ?'<div class="wf-faq-video"><div class="wf-faq-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vid)+'?rel=0" title="'+esc(item.q)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>'
+      :'<div class="wf-faq-video"><div class="wf-faq-video-ph"><span class="wf-faq-play-icon">&#9654;</span><div><strong>Related feature video</strong><small>Video coming soon</small></div></div></div>';
+    return '<article class="wf-faq-item">'
+      +'<button class="wf-faq-q" type="button" aria-expanded="false" aria-controls="wf-ans-'+idx+'">'
+      +'<span class="wf-faq-q-text">'+esc(item.q)+'</span>'
+      +'<i class="fas fa-chevron-down wf-faq-chevron" aria-hidden="true"></i>'
+      +'</button>'
+      +'<div class="wf-faq-answer" id="wf-ans-'+idx+'">'
+      +'<div class="wf-faq-row">'
+      +'<div class="wf-faq-col-video">'+vPanel+'</div>'
+      +'<div class="wf-faq-col-text">'
+      +'<p>'+esc(item.a)+'</p>'
+      +(item.s.length?'<ol>'+item.s.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol>':'')
+      +'</div>'
+      +'</div>'
+      +'</div></article>';
+  }).join('');
+}
+
+function init(){
+  buildFaq();
+  render();
+}
+
+fetch('video-links.json')
+  .then(function(r){return r.json();})
+  .then(function(data){
+    var vids={};
+    Object.keys(data).forEach(function(section){
+      if(section.charAt(0)==='_')return;
+      Object.keys(data[section]).forEach(function(id){
+        vids[id]=(data[section][id].videoId||'').trim();
+      });
+    });
+    T.forEach(function(v){v.videoId=vids[v.id]||'';});
+    F.forEach(function(item){item.videoId=item.videoRef?(vids[item.videoRef]||''):'';});
+    init();
+  })
+  .catch(function(){init();});
+})();
+</script>

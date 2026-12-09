@@ -1,0 +1,143 @@
+{
+  "_instructions": "Replace each empty videoId value with the actual YouTube video ID. The video ID is the part after 'v=' in a YouTube URL. Example: for https://www.youtube.com/watch?v=abc123XYZ the ID is abc123XYZ. Leave as an empty string until the video is ready.",
+
+  "Getting Started": {
+    "workinsite-overview": {
+      "title": "What is WorkInSite and how do I get started?",
+      "featured": true,
+      "videoId": ""
+    },
+    "create-site": {
+      "title": "How do I create a site?",
+      "featured": true,
+      "videoId": ""
+    }
+  },
+
+  "Account & Access": {
+    "create-account-login": {
+      "title": "How do I create an account or log in?",
+      "featured": false,
+      "videoId": ""
+    },
+    "create-roles-users": {
+      "title": "How do I create roles and manage users?",
+      "featured": false,
+      "videoId": ""
+    },
+    "upgrade-plan-add-sites": {
+      "title": "How do I upgrade my plan or add sites?",
+      "featured": false,
+      "videoId": ""
+    }
+  },
+
+  "Workforce": {
+    "add-worker": {
+      "title": "How do I add a worker?",
+      "featured": true,
+      "videoId": ""
+    },
+    "create-worker-category": {
+      "title": "How do I create a worker category?",
+      "featured": false,
+      "videoId": ""
+    },
+    "daily-attendance": {
+      "title": "How do I mark daily attendance?",
+      "featured": true,
+      "videoId": ""
+    },
+    "assign-task-supervisor": {
+      "title": "How do I assign a task to a supervisor?",
+      "featured": false,
+      "videoId": ""
+    }
+  },
+
+  "Site Management": {
+    "offline-features": {
+      "title": "Can I use WorkInSite without an internet connection?",
+      "featured": true,
+      "videoId": ""
+    },
+    "track-curing": {
+      "title": "How do I track curing on a site?",
+      "featured": false,
+      "videoId": ""
+    }
+  },
+
+  "Materials": {
+    "record-material-purchase": {
+      "title": "How do I record a material purchase?",
+      "featured": true,
+      "videoId": ""
+    },
+    "material-usage-transfer": {
+      "title": "How do I manage material usage and site transfers?",
+      "featured": false,
+      "videoId": ""
+    }
+  },
+
+  "Finance & Reports": {
+    "add-payment": {
+      "title": "How do I add a payment?",
+      "featured": false,
+      "videoId": ""
+    },
+    "view-reports": {
+      "title": "What reports can I view in WorkInSite?",
+      "featured": false,
+      "videoId": ""
+    }
+  },
+
+  "FAQ Only": {
+    "faq-free-trial": {
+      "title": "How does the free trial work?",
+      "videoId": ""
+    },
+    "faq-material-requests": {
+      "title": "How do I manage material requests and material inventory?",
+      "videoId": ""
+    },
+    "faq-material-warehouse": {
+      "title": "How do I manage material warehouse?",
+      "videoId": ""
+    },
+    "faq-material-transfer": {
+      "title": "How do I transfer material from one project to another?",
+      "videoId": ""
+    },
+    "faq-material-return": {
+      "title": "How do I return material to a vendor?",
+      "videoId": ""
+    },
+    "faq-staff-attendance": {
+      "title": "How do I manage staff and worker attendance?",
+      "videoId": ""
+    },
+    "faq-site-equipment": {
+      "title": "How do I manage site equipment?",
+      "videoId": ""
+    },
+    "faq-leads-quotations": {
+      "title": "How do I manage leads and quotations?",
+      "videoId": ""
+    },
+    "faq-timesheet": {
+      "title": "How do I create a timesheet?",
+      "videoId": ""
+    },
+    "faq-debit-notes": {
+      "title": "How do I return materials to vendors and create debit notes?",
+      "videoId": ""
+    },
+    "faq-site-manager-work": {
+      "title": "What can I do in Site Manager Work?",
+      "videoId": ""
+    }
+  }
+}
