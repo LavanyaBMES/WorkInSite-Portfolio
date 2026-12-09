@@ -173,6 +173,8 @@ const PLAN_HIGHLIGHT_BUILDERS = {
       `${formatRupees(SUBSCRIPTION_CONFIG.readOnly.ratePerSite)}/site/month flat`,
       `${storageGb} GB storage included`,
       'View records, reports & media',
+      'Extra storage add-on available',
+      'No GPS hits',
     ];
   },
   noAccess: () => [
@@ -314,7 +316,6 @@ const buildFreeTrialSections = () => {
       list: [
         'Full Access functionality on both trial sites',
         `${t.storageGb} GB storage + ${t.gpsHits} GPS hits per site`,
-        'No credit card required',
       ],
     },
     {
@@ -327,14 +328,13 @@ const buildFreeTrialSections = () => {
     },
     {
       heading: 'When the trial ends',
-      body: `Trial sites move to Read-Only first, for a ${grace}-day grace period (not straight to Archived). Subscribe within those ${grace} days to continue. If not paid, sites move to No Access (Archived), with only ${a.trialRetentionDays} days retention (not the standard ${a.standardRetentionMonths} months) since this is a trial-only account.`,
+      body: `Trial sites move to Read-Only first, for a ${grace}-day grace period. Subscribe within those ${grace} days to continue. If not paid, sites move to No Access, with only ${a.trialRetentionDays} days retention (not the standard ${a.standardRetentionMonths} months) since this is a trial-only account.`,
     },
   ];
 };
 
 const buildFullAccessSections = () => {
   const q = SUBSCRIPTION_CONFIG.quotas.fullAccess;
-  const gst = SUBSCRIPTION_CONFIG.gstPercent;
   const grace = SUBSCRIPTION_CONFIG.gracePeriodDays;
   const roRate = SUBSCRIPTION_CONFIG.readOnly.ratePerSite;
   const a = SUBSCRIPTION_CONFIG.archive;
@@ -349,7 +349,7 @@ const buildFullAccessSections = () => {
       body: `Each site gets ${q.storageGb} GB storage and ${q.gpsHits.toLocaleString('en-IN')} GPS hits. The next billing does not give a new ${q.storageGb} GB or ${q.gpsHits.toLocaleString('en-IN')} hits. Only the balance continues.`,
     },
     {
-      heading: `Price and add-ons (+${gst}% GST)`,
+      heading: 'Price and add-ons (+GST)',
       chipGroups: [
         {
           label: 'Per site / month',
@@ -383,13 +383,11 @@ const buildFullAccessSections = () => {
       heading: 'Next billing',
       list: [
         `Full Access: GPS balance continues, and storage add-ons renew automatically (removed if usage is within ${q.storageGb} GB).`,
-        `Read-Only (${formatRupees(roRate)} + GST): View only. Self-service downgrade, takes effect only from the next billing cycle.`,
-        `Archived (from ${formatRupees(a.baseFee)} + GST per month): GPS balance is lost, and data is permanently deleted if you don't upgrade within ${a.standardRetentionMonths} months.`,
       ],
     },
     {
       heading: 'Non-payment',
-      body: `After a ${grace}-day grace period, Full Access moves to Read-Only first (not straight to Archived). Only if Read-Only is then also left unpaid for a further ${grace} days does the site become Archived.`,
+      body: `After a ${grace}-day grace period, Full Access moves to Read-Only first. Only if Read-Only is then also left unpaid for a further ${grace} days does the site become Archived.`,
     },
   ];
 };
@@ -398,7 +396,6 @@ const buildReadOnlySections = () => {
   const roRate = SUBSCRIPTION_CONFIG.readOnly.ratePerSite;
   const storageGb = SUBSCRIPTION_CONFIG.quotas.readOnly.storageGb;
   const grace = SUBSCRIPTION_CONFIG.gracePeriodDays;
-  const gst = SUBSCRIPTION_CONFIG.gstPercent;
 
   return [
     {
@@ -407,7 +404,7 @@ const buildReadOnlySections = () => {
     },
     {
       heading: 'Price',
-      body: `${formatRupees(roRate)} per site per month + ${gst}% GST. No multi-site discount.`,
+      body: `${formatRupees(roRate)} per site per month + GST. No multi-site discount.`,
     },
     {
       heading: 'Storage',

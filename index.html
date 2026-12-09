@@ -10,6 +10,347 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="converted-styles.css">
+
+    <!-- Pricing section styles (cards, plan-detail modal, price chips) —
+         mirrors pricing.html so js/subscriptionPlans.js renders identically
+         here, inline on the homepage. -->
+    <style>
+        .pricing-container {
+            padding: 40px 20px;
+            z-index: 2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-container::before,
+        .pricing-container::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .pricing-container::before {
+            width: 420px;
+            height: 420px;
+            background: var(--color-primary-yellow);
+            top: -160px;
+            left: -140px;
+        }
+        .pricing-container::after {
+            width: 380px;
+            height: 380px;
+            background: #ffe680;
+            top: 10%;
+            right: -160px;
+        }
+
+        .pricing-header {
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: pricing-fadeInDown 0.8s ease forwards;
+        }
+
+        @keyframes pricing-fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pricing-card {
+            --accent: #8a6d00;
+            position: relative;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px var(--color-shadow-base);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(40px) scale(0.85) rotate(-4deg);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .pricing-card.visible {
+            animation: pricing-pop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pricing-pop-in {
+            0% { opacity: 0; transform: translateY(40px) scale(0.85) rotate(-4deg); }
+            60% { opacity: 1; transform: translateY(-6px) scale(1.03) rotate(1deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 20px 48px var(--color-shadow-base);
+        }
+
+        .pricing-card:hover .pricing-card-summary {
+            transform: translateY(-6px);
+        }
+
+        .pricing-card-summary {
+            padding: 30px 26px;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card.theme-freeTrial { background: linear-gradient(145deg, #e0f7fa, #b2ebf2); --accent: #00838f; }
+        .pricing-card.theme-fullAccess { background: linear-gradient(145deg, #fff3bf, #ffe066); --accent: #8a6d00; }
+        .pricing-card.theme-readOnly { background: linear-gradient(145deg, #ede7f6, #d1c4e9); --accent: #5e35b1; }
+        .pricing-card.theme-noAccess { background: linear-gradient(145deg, #eceff1, #cfd8dc); --accent: #455a64; }
+
+        .pricing-card.featured {
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 16px 40px rgba(250, 212, 39, 0.4);
+        }
+
+        .plan-card-icon {
+            width: 64px;
+            height: 64px;
+            font-size: 1.9rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+            animation: pricing-float-icon 4s ease-in-out infinite;
+        }
+
+        @keyframes pricing-float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--accent);
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .pricing-plan-name {
+            color: var(--color-text-dark) !important;
+        }
+
+        .plan-description {
+            color: rgba(38, 37, 31, 0.68) !important;
+        }
+
+        .pricing-price-row {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 20px;
+            width: fit-content;
+        }
+
+        .pricing-price {
+            font-size: 1.5rem;
+            font-weight: var(--bold-font-weight);
+            color: var(--accent);
+        }
+
+        .pricing-price-suffix {
+            font-size: 0.72rem;
+            color: rgba(38, 37, 31, 0.6);
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 7px 0;
+            color: rgba(38, 37, 31, 0.8);
+            font-size: 0.88rem;
+        }
+
+        .pricing-features .feature-check {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .pricing-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            color: var(--accent);
+            border-radius: 50px;
+            padding: 11px 0;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: auto;
+            transition: all 0.2s ease;
+        }
+
+        .pricing-toggle-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pricing-card.visible {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+            .plan-card-icon {
+                animation: none;
+            }
+        }
+
+        .plan-detail-tagline {
+            color: var(--color-text-light);
+            font-size: var(--description-font-size);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-detail-section {
+            background: #faf9f6;
+            border-left: 4px solid var(--color-primary-yellow);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+
+        .plan-detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .plan-detail-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-detail-list {
+            margin-bottom: 0;
+            padding-left: 1.2rem;
+        }
+
+        .plan-detail-list li {
+            margin-bottom: 0.4rem;
+            color: var(--color-text-light);
+        }
+
+        .price-addon-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-addon-group-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--color-text-light);
+            margin-bottom: 6px;
+        }
+
+        .price-addon-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .price-chip {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #e8e2d4;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .price-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .price-chip-qty {
+            font-size: 0.72rem;
+            color: var(--color-text-light);
+            white-space: nowrap;
+        }
+
+        .price-chip-price {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            white-space: nowrap;
+        }
+
+        .price-chip.best {
+            border-color: var(--color-primary-yellow);
+            background: linear-gradient(145deg, #fff9e6, #fff3bf);
+            padding-top: 16px;
+        }
+
+        .price-chip.best .price-chip-price {
+            color: #8a6d00;
+        }
+
+        .price-chip-best-tag {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary-yellow);
+            color: #4a3b00;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 2px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+    </style>
+
     <!-- CDN for Centrailsed Header and Footer -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
@@ -84,109 +425,46 @@
             </div>
         </div>
     </section>
-
-    <!-- Feature Section -->
-
-    <section id="features" class="features-section spotlight-bg">
-    
-    <div class="container py-5">
-        <div class="row justify-content-center text-center">
-            <div class="col-lg-8 text-reveal">
-                <h1 class="display-5 fw-bold text-secondary-green mb-3">Features Built for Efficiency</h1>
-                <div class="quote-wrapper position-relative d-inline-block px-4">
-                    <p class="quote-text lead fst-italic mb-1">"Your work, simplified."</p>
-                    <span class="source d-block text-end small text-muted">- "Connected to the site, anywhere."</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container mb-5 pb-5">
-        <div class="row align-items-center gy-5">
-            
-            <div class="col-lg-7 order-2 order-lg-1">
-                <header class="mb-4">
-                    <h1 class="h2 text-primary-yellow fw-bold">WorkInSite Software for Mobile Devices</h1>
-                    <p class="lead">WorkInSite Mobile is a mobile app for mobile phones that requires no installation on the device. It's ideal for use on the construction site or on the go with an active internet connection. The <strong>web server-based module</strong> can be used in any browser.</p>
-                </header>
-
-                <div class="checklist-wrapper">
-                    <h3 class="h4 border-bottom border-2 border-success pb-2 mb-3 text-secondary-green">On the go and everywhere</h3>
-                    <ul class="list-unstyled checklist-items">
-                        <li><i class="fas fa-check-circle me-2"></i> Recording of timesheets, optionally with punch time.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Recording vacation requests.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> View/download pay slips as a PDF.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Printing timesheets.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Review of recorded hours and approval.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Recording of equipment bookings and load across construction sites.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Display of basic construction site data.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Recording of construction site queries, complaints, defects.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Recording of daily construction reports/wage slips.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> View of the service list with titles and items.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> View the most important information on the service list.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Creation of shipping notices.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Retrieving device locations.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Insights into your own deployment planning.</li>
-                        <li><i class="fas fa-check-circle me-2"></i> Display of your own company logos and headers.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-5 order-1 order-lg-2 text-center position-relative">
-                <div class="mockup-background-circle"></div>
-                <div class="phone-mockup mx-auto">
-                    </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container py-5">
-        <div class="text-center mb-5 feature-sub-header">
-            <h2 class="display-5 fw-bold text-secondary-green">Professional Tools for Modern Teams</h2>
-            <p class="text-muted mx-auto" style="max-width: 700px;">Everything you need to manage your workforce efficiently, from site status monitoring to attendance tracking and comprehensive reporting.</p>
-        </div>
-
-        <div class="row g-4 mb-5">
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-card h-100 p-4 text-center rounded-4 bg-white">
-                    <div class="icon-wrapper mb-3 mx-auto">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
-                    </div>
-                    <h3 class="h4 text-secondary-green fw-bold">Site Management</h3>
-                    <p class="text-muted">Monitor all your sites from a single dashboard. Track status, manage teams, and stay updated with real-time information.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-card h-100 p-4 text-center rounded-4 bg-white">
-                    <div class="icon-wrapper mb-3 mx-auto">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
-                    </div>
-                    <h3 class="h4 text-secondary-green fw-bold">Attendance Tracking</h3>
-                    <p class="text-muted">Streamline workforce attendance with mobile check-ins, automated reporting, and comprehensive analytics.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-card h-100 p-4 text-center rounded-4 bg-white">
-                    <div class="icon-wrapper mb-3 mx-auto">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h2v7H3v-7zm4-6h2v13H7V7zm4-4h2v17h-2V3zm4 6h2v11h-2V9zm4 4h2v7h-2v-7z"/></svg>
-                    </div>
-                    <h3 class="h4 text-secondary-green fw-bold">Advanced Reports</h3>
-                    <p class="text-muted">Generate detailed reports and analytics to make data-driven decisions and optimize your operations.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="text-center">
-            <a href="feature.html" class="btn-custom btn-primary-yellow btn-lg px-5 py-3 fw-bold shadow-sm">Explore All Features</a>
-        </div>
-    </div>
-
-</section>
-
+<section id="features" class="features-container">
 <!-- WorkInSite Features Section -->
 <div id="wf_content"></div>
+</section>
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-container">
+    <header class="pricing-header text-center mb-5">
+        <h1 class="display-5 fw-bold" style="color: var(--color-text-dark);">WorkInSite Pricing Plans</h1>
+        <p class="pricing-subtitle lead fs-5 fw-normal mt-3" style="color: var(--color-text-dark);">Choose the perfect plan for your construction management needs</p>
+    </header>
+
+    <div class="row pricing-grid justify-content-center mb-2 gx-4 gy-5" id="subscriptionPlansGrid">
+        <!-- Rendered dynamically from js/subscriptionPlans.js (SUBSCRIPTION_CONFIG) -->
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="pricing.html" class="btn-custom btn-primary-yellow btn-lg px-5 py-3 fw-bold shadow-sm">See Full Pricing Details</a>
+    </div>
+</section>
+
+<!-- Plan Details Modal: body is populated dynamically per plan by js/subscriptionPlans.js -->
+<div class="modal fade" id="planDetailsModal" tabindex="-1" aria-labelledby="planDetailsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <span id="planDetailsModalIcon"></span>
+                    <span id="planDetailsModalTitle">Plan Details</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="planDetailsModalBody">
+                <!-- Populated by openPlanDetailsModal() -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Download Section -->
 
@@ -453,6 +731,7 @@
     
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="converted-script.js"></script>
+    <script src="js/subscriptionPlans.js"></script>
     <script type="text/javascript">
         $('#head_content').load('header.html');
         $('#foot_content').load('footer.html');
